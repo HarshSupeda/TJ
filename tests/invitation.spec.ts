@@ -1,24 +1,258 @@
-import {test,expect} from '@playwright/test';
-test('complete opening, countdown, links and calendar',async({page})=>{
- const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
- await page.setViewportSize({width:1440,height:1000});await page.goto('/');await page.screenshot({path:'test-results/envelope-desktop.png'});
- await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Tap seal to open the wedding invitation'}).click();
- const ribbon=page.getByRole('button',{name:'Untie the ribbon and enter the invitation'});await expect(ribbon).toBeVisible();await page.screenshot({path:'test-results/gates-desktop.png'});await ribbon.click();await expect(page.getByRole('dialog')).toHaveCount(0);
- await expect(page.getByRole('heading',{level:1})).toContainText('Tejendra');await expect(page.locator('#invitation-title')).toBeFocused();
- await page.screenshot({path:'test-results/hero-desktop.png'});
- await expect(page.getByRole('timer')).toHaveAttribute('aria-label',/days/);
- const before=await page.locator('.time-unit').last().innerText();await expect.poll(()=>page.locator('.time-unit').last().innerText()).not.toBe(before);
- await expect(page.locator('.event-card')).toHaveCount(4);
- await expect(page.getByRole('link',{name:'Get Directions Google Maps'})).toHaveAttribute('href',/BAPS\+Swaminarayan\+Mandir\+Nadiad/);
- const calendar=await page.request.get('/tejendra-jemini-wedding.ics');expect(calendar.ok()).toBeTruthy();expect(await calendar.text()).toContain('DTSTART:20270126T063000Z');
- await page.getByRole('button',{name:'Pause ambient motion'}).click();await expect(page.locator('.ambient canvas')).toHaveCount(0);
- await page.screenshot({path:'test-results/full-desktop.png',fullPage:true});expect(errors).toEqual([]);
+import { test, expect } from "@playwright/test";
+const mandir = "https://maps.app.goo.gl/GiWDv3M43xqAPQz18";
+const aneri = "https://maps.app.goo.gl/QVDrxre8UZSbwT5U6";
+let browserErrors: string[] = [];
+test.beforeEach(({ page }) => {
+  browserErrors = [];
+  page.on("pageerror", (error) => browserErrors.push(error.message));
+  page.on("console", (message) => {
+    if (
+      message.type() === "error" &&
+      /hydration|Minified React error/i.test(message.text())
+    )
+      browserErrors.push(message.text());
+  });
 });
-for(const width of [360,390,430,768,1280,1920])test(`layout and navigation at ${width}px`,async({page})=>{
- await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');await page.getByRole('button',{name:'Skip introduction'}).click();
- await expect(page.locator('.ambient canvas')).toHaveCount(0);
- expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
- for(const id of ['couple','celebrations','venue']){await page.locator(`#${id}`).scrollIntoViewIfNeeded();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
- if(width===390){await page.screenshot({path:'test-results/full-mobile.png',fullPage:true});}
- await page.getByRole('button',{name:'Open the invitation again'}).click();await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+test.afterEach(() => expect(browserErrors).toEqual([]));
+
+test("skip link stays outside the viewport until keyboard-focused", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Skip introduction" }).click();
+  await page.locator("#venue").scrollIntoViewIfNeeded();
+  const state = await page
+    .locator(".skip-link")
+    .evaluate((el) => ({
+      bottom: el.getBoundingClientRect().bottom,
+      transform: getComputedStyle(el).transform,
+      focused: el === document.activeElement,
+    }));
+  expect(state.bottom).toBeLessThan(0);
+});
+
+test("one gesture completes the cinematic opening despite rapid repeated clicks", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.screenshot({ path: "test-results/envelope-desktop.png" });
+  const started = Date.now();
+  await page
+    .getByRole("button", { name: "Tap seal to open the wedding invitation" })
+    .dblclick();
+  await expect(page.locator(".stage-flap")).toBeVisible({ timeout: 3000 });
+  await expect(page.locator(".ribbon-display")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /Untie/ })).toHaveCount(0);
+  await expect(page.locator(".stage-parting")).toBeVisible({ timeout: 5000 });
+  await page.screenshot({ path: "test-results/gates-desktop.png" });
+  await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 4000 });
+  expect(Date.now() - started).toBeGreaterThan(6500);
+  await expect(page.locator("#invitation-title")).toBeFocused();
+  await expect(page.getByRole("status")).toContainText("Music unavailable");
+  await expect(
+    page.getByRole("button", { name: "Play Saibo", exact: true }),
+  ).toBeVisible();
+  const before = await page.locator(".time-unit").last().innerText();
+  await expect
+    .poll(() => page.locator(".time-unit").last().innerText())
+    .not.toBe(before);
+  await page.getByRole("button", { name: "Pause ambient motion" }).click();
+  await expect(page.locator(".ambient canvas")).toHaveCount(0);
+  await page.screenshot({ path: "test-results/hero-desktop.png" });
+  expect(errors).toEqual([]);
+});
+
+for (const [width, height] of [
+  [360, 640],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+  [1280, 720],
+  [1920, 1080],
+]) {
+  test(`hero clearance, venue links and layout at ${width} by ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Skip introduction" }).click();
+    await expect(page.locator(".ambient canvas")).toHaveCount(0);
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector(".hero-temple")!.getBoundingClientRect().top -
+        document.querySelector(".hero-time")!.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(28);
+    await expect(page.locator(".hero-venue")).toHaveAttribute("href", mandir);
+    await expect(page.locator(".venue-card")).toHaveCount(2);
+    await expect(page.locator(".event-map")).toHaveCount(4);
+    for (let index = 0; index < 4; index++) {
+      await expect(page.locator(".event-map").nth(index)).toHaveAttribute(
+        "href",
+        index === 3 ? mandir : aneri,
+      );
+      await expect(page.locator(".event-map").nth(index)).toHaveAttribute(
+        "target",
+        "_blank",
+      );
+    }
+    await expect(
+      page.getByRole("link", {
+        name: "Get Directions to BAPS Swaminarayan Mandir, Nadiad",
+      }),
+    ).toHaveAttribute("href", mandir);
+    await expect(
+      page.getByRole("link", {
+        name: "Get Directions to Aneri Heights, Dumral, Nadiad",
+      }),
+    ).toHaveAttribute("href", aneri);
+    await expect(page.locator('a[href*="api=1"],a[href$=".ics"]')).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByText("Son of Smt. Sonu Gor & Shri Tushar Jayantilal Gor", {
+        exact: false,
+      }),
+    ).toHaveCount(2);
+    await expect(
+      page.getByText(
+        "Daughter of Smt. Kiran Supeda & Shri Praful Keshavlal Supeda",
+        { exact: false },
+      ),
+    ).toHaveCount(2);
+    await expect(page.locator(".event-sangeet .swatch")).toHaveCount(4);
+    for (const id of [
+      "invitation",
+      "countdown",
+      "couple",
+      "celebrations",
+      "venue",
+    ]) {
+      await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      if (width === 390 || width === 1280)
+        await page
+          .locator(`#${id}`)
+          .screenshot({
+            path: `test-results/${id}-${width}.png`,
+            style:
+              ".skip-link,.audio-controls,.motion-toggle{visibility:hidden!important}",
+          });
+    }
+    await page
+      .getByRole("button", { name: "Open the invitation again" })
+      .click();
+    await page
+      .getByRole("button", { name: "Tap seal to open the wedding invitation" })
+      .click();
+    await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 1500 });
+  });
+}
+
+// A silent WAV response tests the actual media pipeline; it is not shipped as a replacement song.
+function silentWave() {
+  const samples = 8000 * 10,
+    data = Buffer.alloc(44 + samples * 2);
+  data.write("RIFF");
+  data.writeUInt32LE(data.length - 8, 4);
+  data.write("WAVEfmt ", 8);
+  data.writeUInt32LE(16, 16);
+  data.writeUInt16LE(1, 20);
+  data.writeUInt16LE(1, 22);
+  data.writeUInt32LE(8000, 24);
+  data.writeUInt32LE(16000, 28);
+  data.writeUInt16LE(2, 32);
+  data.writeUInt16LE(16, 34);
+  data.write("data", 36);
+  data.writeUInt32LE(samples * 2, 40);
+  return data;
+}
+
+test("audio starts on the seal gesture, fades, loops, pauses and mutes", async ({
+  page,
+}) => {
+  await page.route("**/audio/saibo.mp3", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "audio/wav",
+      body: silentWave(),
+    }),
+  );
+  await page.addInitScript(() => {
+    const OriginalAudio = window.Audio;
+    window.Audio = class extends OriginalAudio {
+      constructor(src?: string) {
+        super(src);
+        (window as typeof window & { testAudio?: HTMLAudioElement }).testAudio =
+          this;
+      }
+    };
+    const original = AudioContext.prototype.createGain;
+    AudioContext.prototype.createGain = function () {
+      const result = original.call(this);
+      (window as typeof window & { testGain?: GainNode }).testGain = result;
+      return result;
+    };
+  });
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Tap seal to open the wedding invitation" })
+    .click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          !(window as typeof window & { testAudio?: HTMLAudioElement })
+            .testAudio?.paused,
+      ),
+    )
+    .toBe(true);
+  expect(
+    await page.evaluate(
+      () =>
+        (window as typeof window & { testAudio?: HTMLAudioElement }).testAudio
+          ?.loop,
+    ),
+  ).toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as typeof window & { testGain?: GainNode }).testGain?.gain
+            .value,
+      ),
+    )
+    .toBeCloseTo(0.55, 2);
+  await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 10000 });
+  await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
+  await page.getByRole("button", { name: "Mute Saibo", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Unmute Saibo", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    await page.evaluate(
+      () =>
+        (window as typeof window & { testAudio?: HTMLAudioElement }).testAudio
+          ?.muted,
+    ),
+  ).toBe(true);
+  await page.getByRole("button", { name: "Unmute Saibo", exact: true }).click();
+  await page.getByRole("button", { name: "Pause Saibo", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Play Saibo", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Play Saibo", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Pause Saibo", exact: true }),
+  ).toBeVisible();
 });
