@@ -577,7 +577,7 @@ nav a[aria-current]:after {
   border-radius: inherit;
 }
 .tilt:hover:after {
-  opacity: 1;
+  opacity: 0.24;
 }
 .event-card {
   height: 100%;
