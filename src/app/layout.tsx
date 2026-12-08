@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "With love and blessings from the Gor & Supeda families. Join us for the wedding of Tejendra and Jemini at BAPS Swaminarayan Mandir, Nadiad.",
   openGraph: {
-    title: "Tejendra & Jemini — A Sacred Celebration",
+    title: "Tejendra & Jemini - Wedding Invitation",
     description: "26 January 2027 · BAPS Swaminarayan Mandir, Nadiad",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -32,7 +32,7 @@ export default function RootLayout({
         {children}
         <noscript>
           <div className="noscript-note">
-            Tejendra & Jemini · 26 January 2027 · Jaan Start: 9:00 AM IST · Hast Medap: 11:00 AM IST · BAPS
+            Tejendra & Jemini · 26 January 2027 · Baraat (વરઘોડો) : 9:00 AM IST · Wedding (હસ્તમેળાપ): 11:00 AM IST · BAPS
             Swaminarayan Mandir, Nadiad. Please enable JavaScript to open the
             interactive invitation.
           </div>
