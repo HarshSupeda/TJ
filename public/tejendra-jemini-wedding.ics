@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gor and Supeda Families//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tejendra-jemini-20270126@gor-supeda.wedding
+DTSTAMP:20261208T000000Z
+DTSTART:20270126T063000Z
+SUMMARY:Tejendra & Jemini - Shubh Vivah
+LOCATION:BAPS Swaminarayan Mandir\, Nadiad\, Gujarat
+DESCRIPTION:Wedding ceremony of Tejendra Gor and Jemini Supeda.\n
+ With love and blessings from the Gor and Supeda families.\n
+ 12:00 PM IST. Please arrive a little early.
+URL:https://www.google.com/maps/search/?api=1&query=BAPS+Swaminarayan
+ +Mandir+Nadiad
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
