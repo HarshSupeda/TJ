@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
-const mandir = "https://maps.app.goo.gl/GiWDv3M43xqAPQz18";
-const aneri = "https://maps.app.goo.gl/QVDrxre8UZSbwT5U6";
+const mandir =
+  "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsQQoIelbXjkRDl2RguyqruA";
+const aneri =
+  "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8dVy2ipbXjkR_m6LwVWAUrs";
 let browserErrors: string[] = [];
 test.beforeEach(({ page }) => {
   browserErrors = [];

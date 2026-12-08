@@ -1,7 +1,7 @@
 export const wedding = {
   date: "2027-01-26T11:00:00+05:30",
-  maps: "https://maps.app.goo.gl/GiWDv3M43xqAPQz18",
-  aneriMaps: "https://maps.app.goo.gl/QVDrxre8UZSbwT5U6",
+  maps: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsQQoIelbXjkRDl2RguyqruA",
+  aneriMaps: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8dVy2ipbXjkR_m6LwVWAUrs",
   gujaratiDate: "Savant 2083, Posh Vad 5",
   parents: {
     groom: "Son of Smt. Sonu Gor & Shri Tushar Jayantilal Gor",
