@@ -31,8 +31,8 @@ The Sites deployment is private by default. Its source identity is in `.openai/h
 - The existing real photographs at `public/images/groom.jpeg` and `public/images/bride.jpeg` are preserved. Replace those files or update the paths in the central wedding data. Use 4:5 images, ideally 1080 × 1350 or larger. `object-fit: cover` preserves the frames. An image failure exposes the monogram fallback. The optional combined portrait is intentionally omitted until a photograph is supplied.
 - Parent attributions are in `src/lib/wedding.ts` and appear in both the hero and portraits. Optional short captions remain in `src/components/Invitation.tsx`.
 - Colors, responsive layouts, paper folds, foil, and 3D gates: `src/app/globals.css`. Tailwind 4 theme tokens are configured with `@theme inline`; PostCSS is configured in `postcss.config.mjs`.
-- Temple, floral, lotus, bow, crest, pillar, and event illustrations: `src/components/Art.tsx`.
-- Music: place your Saibo by Kirtidan Gadhvi recording at `public/audio/saibo.mp3`. The recording is not included. Playback starts synchronously from the envelope gesture, loops, and fades from zero to 55% in 2.5 seconds. Web Audio gain supports the fade on iOS; an element-volume fallback handles other environments. Play/pause and mute/unmute controls reflect media events. A missing file or blocked playback never stops the invitation.
+- Temple, floral, lotus, crest, pillar, and event illustrations: `src/components/Art.tsx`.
+- Music: place your Saibo by Kirtidan Gadhvi recording at `public/audio/saibo.mp3`. The supplied recording is included. Playback starts synchronously from the envelope gesture, loops, and fades from zero to 55% in 2.5 seconds. Web Audio gain supports the fade on iOS; an element-volume fallback handles other environments. The single play/pause control reflect media events. A missing file or blocked playback never stops the invitation.
 - Social preview: `public/og-image.png` and its editable SVG source. No real portraits have been fabricated.
 
 The mandir artwork is a decorative interpretation, not a measured architectural reproduction. The venue address is based on the [official BAPS Nadiad page](https://www.baps.org/nadiad). Event dates, venue assignment, and times follow the supplied brief; the application does not verify a booking or event access arrangements.
@@ -50,6 +50,7 @@ src/
     Invitation.tsx         Reveal, hero, countdown, portraits, events, both venues, footer
     Art.tsx                Original SVG illustration system
     CeremonyArt.tsx        Detailed ceremony illustrations and corner filigree
+    SilkRibbon.tsx         Layered woven-satin SVG with continuous path morphs
     Opening.tsx            Guarded single-click cinematic timeline
     WeddingAudio.tsx       Gesture-triggered looping audio and controls
     Ambient.tsx            Instanced Three.js petals and light motes
@@ -83,6 +84,7 @@ The opening is a keyboard-accessible modal with focus containment, Escape dismis
 ## Verification
 
 ```powershell
+npm run lint
 npm run typecheck
 npm run build
 npm test
@@ -95,3 +97,5 @@ Coverage: the single-click seal to automatic bow to gates sequence, rapid double
 Browser tests run in desktop Chrome with mobile viewport emulation. Physical iOS/Android and real-device GPU performance have not been measured. The shared interactive browser host was unavailable; automated Chrome testing and screenshot inspection were used for verification.
 
 The hero artwork now participates in document flow, with a 48px desktop / 40px mobile margin below the timing block. Celebration cards use double borders, corner filigree, arched illustration panels and labeled outfit swatches. Both venue cards stack on phones. All maps links come from the exact supplied short URLs. The calendar feature and its public file have been removed.
+
+The countdown targets 26 January 2027 at 11:00 AM IST (Hast Medap); Jaan begins at 9:00 AM. Gujarati calendar labels are supplied by the family. The automatic opening includes a 0.7-second tension release, 1.8-second physical bow untying, and 2-second gate reveal. No secondary audio or synthesized sound effects are used.
