@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Bow, Crest, Floral, Pillar } from "./Art";
+import { Crest, Floral, Pillar } from "./Art";
 
-type Stage = "sealed" | "seal" | "flap" | "transition" | "gates" | "parting";
+import SilkRibbon from "./SilkRibbon";
+
+type Stage = "sealed" | "seal" | "flap" | "transition" | "gates" | "tension" | "untying" | "parting";
 const choreography: Record<
   Exclude<Stage, "sealed">,
   { duration: number; next?: Stage }
@@ -10,7 +12,9 @@ const choreography: Record<
   seal: { duration: 900, next: "flap" },
   flap: { duration: 1500, next: "transition" },
   transition: { duration: 700, next: "gates" },
-  gates: { duration: 400, next: "parting" },
+  gates: { duration: 400, next: "tension" },
+  tension: { duration: 700, next: "untying" },
+  untying: { duration: 1800, next: "parting" },
   parting: { duration: 2000 },
 };
 
@@ -86,7 +90,7 @@ export default function Opening({
           <p className="script">Tejendra & Jemini</p>
         </div>
         <div className="ribbon-display" aria-hidden="true">
-          <Bow />
+          <SilkRibbon phase={stage} />
           <span className="eyebrow">A BEAUTIFUL BEGINNING</span>
         </div>
       </div>

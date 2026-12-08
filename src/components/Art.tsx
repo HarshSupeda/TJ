@@ -373,37 +373,3 @@ export function Temple({ className = "" }: { className?: string }) {
 
 export { EventArt, CornerFiligree, VenuePavilion } from "./CeremonyArt";
 
-export function Bow() {
-  return (
-    <svg viewBox="0 0 500 260" className="bow-art" aria-hidden="true">
-      <defs>
-        <linearGradient id="silk" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#bfa575" />
-          <stop offset=".3" stopColor="#f5e6c6" />
-          <stop offset=".55" stopColor="#d4bd91" />
-          <stop offset=".75" stopColor="#fbefda" />
-          <stop offset="1" stopColor="#c2a574" />
-        </linearGradient>
-      </defs>
-      <g fill="url(#silk)" stroke="#bca171" strokeWidth=".7">
-        <path
-          className="bow-loop bow-loop-left"
-          d="M246 112C90-38 34 14 100 93q49 55 146 19Z"
-        />
-        <path
-          className="bow-loop bow-loop-right"
-          d="M254 112C410-38 466 14 400 93q-49 55-146 19Z"
-        />
-        <path
-          className="bow-tails"
-          d="M241 110q-19 76-77 130l-15-44-40 2q79-50 116-93ZM259 110q19 76 77 130l15-44 40 2q-79-50-116-93Z"
-        />
-        <path className="bow-knot" d="M238 94q12-7 24 0l8 32q-20 11-40 0Z" />
-        <path
-          d="M105 55q68 6 130 51M395 55q-68 6-130 51M227 123l-62 90m108-90 62 90"
-          fill="none"
-        />
-      </g>
-    </svg>
-  );
-}

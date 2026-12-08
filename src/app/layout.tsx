@@ -32,7 +32,7 @@ export default function RootLayout({
         {children}
         <noscript>
           <div className="noscript-note">
-            Tejendra & Jemini · 26 January 2027 · 12:00 PM IST · BAPS
+            Tejendra & Jemini · 26 January 2027 · Jaan Start: 9:00 AM IST · Hast Medap: 11:00 AM IST · BAPS
             Swaminarayan Mandir, Nadiad. Please enable JavaScript to open the
             interactive invitation.
           </div>

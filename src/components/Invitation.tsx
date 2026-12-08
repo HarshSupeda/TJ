@@ -312,6 +312,7 @@ export default function Invitation() {
                 <span>2027</span>
               </div>
               <p className="eyebrow weekday">TUESDAY</p>
+              <p className="gujarati-date">{wedding.gujaratiDate}</p>
               <p className="held-at">To be held at</p>
               <a
                 className="hero-venue"
@@ -322,7 +323,8 @@ export default function Invitation() {
                 BAPS Swaminarayan Mandir, Nadiad
               </a>
               <p className="hero-time">
-                At Twelve O’Clock in the Afternoon <span>(12:00 PM IST)</span>
+                <span>Baraat (વરઘોડો) · 9:00 AM IST</span>
+                <strong>Wedding (હસ્તમેળાપ) · 11:00 AM IST</strong>
               </p>
             </div>
             <motion.div
@@ -337,18 +339,13 @@ export default function Invitation() {
             </a>
           </section>
           <section className="countdown-section" id="countdown">
-            <div className="countdown-pillar left">
-              <Pillar />
-              <Floral variant="spray" />
-            </div>
-            <div className="countdown-pillar right">
-              <Pillar />
-              <Floral variant="spray" />
-            </div>
-            <Reveal>
+            <Reveal className="countdown-frame">
+              <CornerFiligree />
               <Lotus className="section-lotus" />
               <h2 className="script section-title">Countdown</h2>
               <p className="eyebrow">UNTIL 26 JANUARY 2027</p>
+              <p className="gujarati-date">{wedding.gujaratiDate}</p>
+              <p className="countdown-ceremony">Hast Medap · 11:00 AM IST</p>
               <Countdown />
               <p className="section-aside">
                 Every moment brings us closer to forever.
@@ -418,14 +415,15 @@ export default function Invitation() {
                       ✧
                     </div>
                     <div className="event-details">
-                      <p className="eyebrow">DATE & TIME</p>
+                      <p className="eyebrow">THE AUSPICIOUS DAY</p>
                       <p className="event-date">
                         {event.date}
                         <br />
-                        <span>{event.time}</span>
+                        <span className="gujarati-date">{event.gujaratiDate}</span>
                       </p>
                     </div>
                     <p className="event-caption">{event.caption}</p>
+                    {event.schedule.length > 0 && <ol className="ceremony-timeline" aria-label={`${event.name} schedule`}>{event.schedule.map((item) => <li key={item.name}><span>{item.name}</span><time>{item.time}</time></li>)}</ol>}
                     <div className="event-location">
                       <p className="eyebrow">THE VENUE</p>
                       <a
@@ -437,24 +435,6 @@ export default function Invitation() {
                         {event.venue}
                         <span>View on Google Maps</span>
                       </a>
-                    </div>
-                    <div className="outfit">
-                      <p className="eyebrow">THE OUTFIT PALETTE</p>
-                      {event.id === "sangeet" && (
-                        <span className="velvet-badge">
-                          REGAL EVENING SHADES
-                        </span>
-                      )}
-                      <div className="swatches" aria-label={event.theme}>
-                        {event.colors.map((color) => (
-                          <div className="swatch" key={color.hex}>
-                            <span style={{ background: color.hex }} />
-                            <small>{color.name}</small>
-                          </div>
-                        ))}
-                      </div>
-                      <p>{event.theme}</p>
-                      <span className="attire">{event.attire}</span>
                     </div>
                   </Tilt>
                 </Reveal>

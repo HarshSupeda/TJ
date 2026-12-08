@@ -7,7 +7,6 @@ export function useWeddingAudio() {
   const gain = useRef<GainNode | null>(null);
   const frame = useRef(0);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
 
   const start = useCallback(() => {
@@ -85,11 +84,6 @@ export function useWeddingAudio() {
       cancelAnimationFrame(frame.current);
     } else start();
   }, [start]);
-  const toggleMute = useCallback(() => {
-    if (!element.current) return;
-    element.current.muted = !element.current.muted;
-    setMuted(element.current.muted);
-  }, []);
   useEffect(
     () => () => {
       cancelAnimationFrame(frame.current);
@@ -102,7 +96,7 @@ export function useWeddingAudio() {
     },
     [],
   );
-  return { start, toggle, toggleMute, playing, muted, unavailable };
+  return { start, toggle, playing, unavailable };
 }
 
 export function AudioControls({
@@ -112,11 +106,11 @@ export function AudioControls({
 }) {
   return (
     <div className="audio-controls" aria-label="Background music controls">
-      <span className="audio-status" role="status">
+      <span className="sr-only" role="status">
         {audio.unavailable ? "Music unavailable" : ""}
       </span>
       <button
-        className={`audio-toggle ${audio.playing && !audio.muted ? "is-playing" : ""}`}
+        className={`audio-toggle ${audio.playing ? "is-playing" : ""}`}
         onClick={audio.toggle}
         aria-pressed={audio.playing}
         aria-label={audio.playing ? "Pause Saibo" : "Play Saibo"}
@@ -127,28 +121,6 @@ export function AudioControls({
             <i key={i} />
           ))}
         </span>
-      </button>
-      <button
-        className="audio-mute"
-        onClick={audio.toggleMute}
-        disabled={!audio.playing}
-        aria-pressed={audio.muted}
-        aria-label={audio.muted ? "Unmute Saibo" : "Mute Saibo"}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-        >
-          <path d="M4 9h4l5-4v14l-5-4H4Z" />
-          {audio.muted ? (
-            <path d="m17 9 5 6m0-6-5 6" />
-          ) : (
-            <path d="M17 8q5 4 0 8" />
-          )}
-        </svg>
       </button>
     </div>
   );

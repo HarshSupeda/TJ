@@ -36,6 +36,7 @@ test("skip link stays outside the viewport until keyboard-focused", async ({
 test("one gesture completes the cinematic opening despite rapid repeated clicks", async ({
   page,
 }) => {
+  await page.route("**/audio/saibo.mp3", route => route.fulfill({status:404,body:""}));
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -48,10 +49,15 @@ test("one gesture completes the cinematic opening despite rapid repeated clicks"
   await expect(page.locator(".stage-flap")).toBeVisible({ timeout: 3000 });
   await expect(page.locator(".ribbon-display")).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Untie/ })).toHaveCount(0);
-  await expect(page.locator(".stage-parting")).toBeVisible({ timeout: 5000 });
+  await expect(page.locator(".stage-tension")).toBeVisible({timeout:5000});
+  await page.screenshot({path:"test-results/silk-tied.png"});
+  await expect(page.locator(".stage-untying")).toBeVisible({timeout:1500});
+  await page.waitForTimeout(900);
+  await page.screenshot({path:"test-results/silk-untying.png"});
+  await expect(page.locator(".stage-parting")).toBeVisible({ timeout: 3000 });
   await page.screenshot({ path: "test-results/gates-desktop.png" });
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 4000 });
-  expect(Date.now() - started).toBeGreaterThan(6500);
+  expect(Date.now() - started).toBeGreaterThan(7900);
   await expect(page.locator("#invitation-title")).toBeFocused();
   await expect(page.getByRole("status")).toContainText("Music unavailable");
   await expect(
@@ -126,7 +132,11 @@ for (const [width, height] of [
         { exact: false },
       ),
     ).toHaveCount(2);
-    await expect(page.locator(".event-sangeet .swatch")).toHaveCount(4);
+    await expect(page.locator(".swatch,.outfit,.countdown-pillar,.audio-mute")).toHaveCount(0);
+    await expect(page.locator(".event-mandva .ceremony-timeline li")).toHaveCount(3);
+    await expect(page.locator(".event-vivah .ceremony-timeline")).toContainText("11:00 AM");
+    await expect(page.locator(".hero-time")).toContainText("11:00 AM");
+    await expect(page.locator("#countdown .gujarati-date")).toHaveText("Savant 2083, Posh Vad 5");
     for (const id of [
       "invitation",
       "countdown",
@@ -178,7 +188,7 @@ function silentWave() {
   return data;
 }
 
-test("audio starts on the seal gesture, fades, loops, pauses and mutes", async ({
+test("audio starts on the seal gesture, fades, loops, pauses and resumes with one control", async ({
   page,
 }) => {
   await page.route("**/audio/saibo.mp3", (route) =>
@@ -235,18 +245,7 @@ test("audio starts on the seal gesture, fades, loops, pauses and mutes", async (
     .toBeCloseTo(0.55, 2);
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 10000 });
   await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
-  await page.getByRole("button", { name: "Mute Saibo", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Unmute Saibo", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
-  expect(
-    await page.evaluate(
-      () =>
-        (window as typeof window & { testAudio?: HTMLAudioElement }).testAudio
-          ?.muted,
-    ),
-  ).toBe(true);
-  await page.getByRole("button", { name: "Unmute Saibo", exact: true }).click();
+  await expect(page.locator(".audio-controls button")).toHaveCount(1);
   await page.getByRole("button", { name: "Pause Saibo", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Play Saibo", exact: true }),
@@ -256,3 +255,12 @@ test("audio starts on the seal gesture, fades, loops, pauses and mutes", async (
     page.getByRole("button", { name: "Pause Saibo", exact: true }),
   ).toBeVisible();
 });
+
+ test("countdown reaches zero at Hast Medap in IST", async ({page}) => {
+  await page.clock.install({time: new Date("2027-01-26T10:59:58+05:30")});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  await page.getByRole("button",{name:"Skip introduction"}).click();
+  await page.clock.runFor(3000);
+  await expect(page.locator(".time-number")).toHaveText(["00","00","00","00"]);
+ });
