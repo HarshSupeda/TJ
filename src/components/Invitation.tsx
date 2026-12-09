@@ -323,8 +323,8 @@ export default function Invitation() {
             <div className="hero-copy">
               <p className="invocation">
                 {language === "gu"
-                  ? "|| શ્રી ગણેશાય નમઃ ||"
-                  : "|| Shree Ganeshaya Namah ||"}
+                  ? "|| શ્રી સ્વામિનારાયણાય નમઃ ||"
+                  : "|| Shree Swaminarayanaya Namah ||"}
               </p>
               <Lotus className="hero-lotus" />
               <Crest className="hero-crest" />
