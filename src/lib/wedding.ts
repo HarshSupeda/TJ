@@ -70,7 +70,7 @@ export const events = [
     name: "Shubh Vivah",
     date: "Tuesday, 26th January 2027",
     gujaratiDate: wedding.gujaratiDate,
-    time: "11:00 AM · Hast Medap",
+    time: "11:00 AM",
     schedule: [{name:"Baraat (વરઘોડો)",time:"9:00 AM"},{name:"Wedding (હસ્તમેળાપ)",time:"11:00 AM"}],
     venue: venues[0].name,
     maps: wedding.maps,

@@ -345,7 +345,7 @@ export default function Invitation() {
               <h2 className="script section-title">Countdown</h2>
               <p className="eyebrow">UNTIL 26 JANUARY 2027</p>
               <p className="gujarati-date">{wedding.gujaratiDate}</p>
-              <p className="countdown-ceremony">Hast Medap · 11:00 AM IST</p>
+              <p className="countdown-ceremony">Hast Melap · 11:00 AM IST</p>
               <Countdown />
               <p className="section-aside">
                 Every moment brings us closer to forever.
