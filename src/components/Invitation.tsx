@@ -270,7 +270,6 @@ export default function Invitation() {
     <div className={motionOff ? "motion-paused" : ""}>
       <FloralDefinitions />
       <Ambient paused={motionOff} shower={opened} />
-      {opened && <LanguageSwitch />}
       <div inert={!opened}>
         <a href="#invitation" className="skip-link">
           {t("Skip to invitation")}
@@ -301,7 +300,7 @@ export default function Invitation() {
               </a>
             ))}
           </nav>
-          <span className="header-date">{t("26 January 2027")}</span>
+          {opened && <LanguageSwitch />}
         </header>
         <main>
           <section className="hero" id="invitation" ref={hero}>
