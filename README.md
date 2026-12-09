@@ -1,6 +1,6 @@
-# Tejendra & Jemini — A Sacred Celebration
+# Jemini & Tejendra — A Sacred Celebration
 
-A complete responsive wedding invitation, built with Next.js App Router, TypeScript, Tailwind CSS 4, Framer Motion, Three.js and Lenis. All illustrations are original inline SVG; fonts are self-hosted. No API keys, paid assets, image services, database, or runtime external font requests are required.
+A complete responsive wedding invitation, built with Next.js App Router, TypeScript, Tailwind CSS 4, Framer Motion, Three.js and Lenis. All illustrations are original inline SVG; Google font assets are downloaded by Next.js during the production build and served locally. No API keys, paid assets, image services, database, or runtime external font requests are required.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Tap the wax seal once; the ribbon and gates open automatically. Escape opens the invitation immediately; Skip introduction is available before the sequence starts. The footer can replay the opening.
+Open http://localhost:3000. Tap the envelope, scroll downward, swipe upward, or press Space, Enter, or Arrow Down; the ribbon and gates open automatically. Escape opens the invitation immediately; Skip introduction is available before the sequence starts. The footer can replay the opening.
 
 ## Production
 
@@ -32,7 +32,7 @@ The Sites deployment is private by default. Its source identity is in `.openai/h
 - Parent attributions are in `src/lib/wedding.ts` and appear in both the hero and portraits. Optional short captions remain in `src/components/Invitation.tsx`.
 - Colors, responsive layouts, paper folds, foil, and 3D gates: `src/app/globals.css`. Tailwind 4 theme tokens are configured with `@theme inline`; PostCSS is configured in `postcss.config.mjs`.
 - Temple, floral, lotus, crest, pillar, and event illustrations: `src/components/Art.tsx`.
-- Music: place your Saibo by Kirtidan Gadhvi recording at `public/audio/saibo.mp3`. The supplied recording is included. Playback starts synchronously from the envelope gesture, loops, and fades from zero to 55% in 2.5 seconds. Web Audio gain supports the fade on iOS; an element-volume fallback handles other environments. The single play/pause control reflect media events. A missing file or blocked playback never stops the invitation.
+- Music: place your Saibo by Kirtidan Gadhvi recording at `public/audio/saibo.mp3`. The supplied recording is included. Playback starts synchronously from the envelope gesture, loops, and fades from zero to 55% in 2.5 seconds. Web Audio gain supports the fade on iOS; an element-volume fallback handles other environments. The single play/pause control reflects media events. A missing file or blocked playback never stops the invitation.
 - Social preview: `public/og-image.png` and its editable SVG source. No real portraits have been fabricated.
 
 The mandir artwork is a decorative interpretation, not a measured architectural reproduction. The venue address is based on the [official BAPS Nadiad page](https://www.baps.org/nadiad). Event dates, venue assignment, and times follow the supplied brief; the application does not verify a booking or event access arrangements.
@@ -77,7 +77,7 @@ package-lock.json         Reproducible, pinned dependency tree
 
 Custom tapered, cupped, softly notched petal BufferGeometry meshes use one instanced draw call; gold motes use a separate points draw. Mobile starts with 31 petals versus 73 on desktop, about 40% more than the previous release. Distribution is edge-weighted, with radial translucent shading, flutter and a four-second gentle arrival shower. Pixel ratio is capped at 1.5, sustained slow frames reduce the active instance count, and animation work pauses in hidden tabs. Pointer movement, scroll velocity, and available device orientation influence the scene. Gyroscope access requiring a browser permission prompt is not requested; touch devices work without sensor access. If WebGL is unavailable, the invitation remains fully usable with its SVG and CSS artwork.
 
-The CSS reveal uses perspective transforms. Framer Motion gives the countdown and artwork depth, while Lenis provides desktop wheel inertia. Touch scrolling remains native. Reduced-motion preferences disable ambient particles and inertial scrolling, remove spatial transitions, and simplify the opening. A floating pause button disables ambient movement, tilt, and parallax. Actual frame rate depends on device/browser capabilities and is not guaranteed to be 60fps on every device.
+The CSS reveal uses perspective transforms. Framer Motion gives the countdown and artwork depth, while Lenis provides desktop wheel inertia. Touch scrolling remains native. Reduced-motion preferences disable ambient particles and inertial scrolling, remove spatial transitions, and simplify the opening. The ambient loop stops in hidden tabs and respects the system’s reduced-motion preference. Actual frame rate depends on device/browser capabilities and is not guaranteed to be 60fps on every device.
 
 The opening is a keyboard-accessible modal with focus containment, Escape dismissal, and inert background content. Focus returns to the main invitation heading. Links, audio controls, motion pause, and replay are keyboard accessible. Countdown ticks are not announced every second by screen readers. Real portraits have monogram fallbacks if their image files are missing.
 
@@ -92,10 +92,12 @@ npm test
 
 Tests use an installed Google Chrome via Playwright and start an isolated production static server at http://localhost:3107. If Chrome is unavailable, install Playwright Chromium with `npx playwright install chromium` and remove `channel: 'chrome'` from `playwright.config.ts`.
 
-Coverage: the single-click seal to automatic bow to gates sequence, rapid double-click safety, reduced-motion timing, focus return, ticking timer, measured hero/artwork clearance, both exact venue links, all event maps, parent names, Sangeet palette labels, absence of calendar links, audio autoplay/fade/loop/play/pause/mute with a silent test fixture, missing-song fallback, and no horizontal overflow at 360, 390, 430, 768, 1280, and 1920 pixels.
+Coverage: the single-click seal to automatic bow to gates sequence, rapid double-click safety, reduced-motion timing, focus return, ticking timer, measured hero/artwork clearance, both exact venue links, all event maps, parent names, ceremony timelines, absence of calendar links, audio autoplay/fade/loop/play/pause with a silent test fixture, missing-song fallback, and no horizontal overflow at 360, 390, 430, 768, 1280, and 1920 pixels.
 
 Browser tests run in desktop Chrome with mobile viewport emulation. Physical iOS/Android and real-device GPU performance have not been measured. The shared interactive browser host was unavailable; automated Chrome testing and screenshot inspection were used for verification.
 
-The hero artwork now participates in document flow, with a 48px desktop / 40px mobile margin below the timing block. Celebration cards use double borders, corner filigree, arched illustration panels and labeled outfit swatches. Both venue cards stack on phones. All maps links come from the exact supplied short URLs. The calendar feature and its public file have been removed.
+The hero artwork now participates in document flow, with a 48px desktop / 40px mobile margin below the timing block. Celebration cards use double borders, corner filigree, arched illustration panels and bilingual ceremony schedules. Both venue cards stack on phones. All directions links use the two venue URLs in the wedding data. The calendar feature and its public file have been removed.
 
-The countdown targets 26 January 2027 at 11:00 AM IST (Hast Medap); Jaan begins at 9:00 AM. Gujarati calendar labels are supplied by the family. The automatic opening includes a 0.7-second tension release, 1.8-second physical bow untying, and 2-second gate reveal. No secondary audio or synthesized sound effects are used.
+The countdown targets 26 January 2027 at 11:00 AM IST (Hast Medap); Jaan begins at 9:00 AM. Gujarati calendar labels are supplied by the family. The automatic opening includes a 0.7-second tension release, 1.8-second physical bow untying, and 2.8-second gate reveal. No secondary audio or synthesized sound effects are used.
+
+The language pill switches between English and Gujarati and remembers the selection on the guest’s device. Edit guest-facing translations in src/lib/language.ts and ceremony data in src/lib/wedding.ts. A scroll gesture that encounters an audio autoplay restriction retries playback on the next tap.

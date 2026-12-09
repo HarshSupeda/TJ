@@ -1,11 +1,11 @@
 @import "tailwindcss";
-@import "./fonts.css";
+
 @theme inline {
   --color-ivory: #faf6f0;
   --color-champagne: #c8a86b;
   --color-bronze: #5c4b3b;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Montserrat", Arial, sans-serif;
+  --font-serif: var(--editorial), Georgia, serif;
+  --font-sans: var(--labels), Arial, sans-serif;
 }
 :root {
   --ivory: #faf6f0;
@@ -15,9 +15,9 @@
   --bronze: #5c4b3b;
   --taupe: #3d3228;
   --line: #d9c9ad;
-  --script: "Pinyon Script", "Brush Script MT", cursive;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Montserrat", Arial, sans-serif;
+  --script: var(--calligraphy), "Brush Script MT", cursive;
+  --serif: var(--editorial), Georgia, serif;
+  --sans: var(--labels), Arial, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -41,7 +41,7 @@ body:after {
   z-index: 60;
   pointer-events: none;
   opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%239e8b71' opacity='.18' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+  background-image: url("/paper-grain.png");
 }
 a {
   color: inherit;
@@ -311,7 +311,7 @@ nav a[aria-current]:after {
   font-size: 30px;
   line-height: 1.25;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.25s;
+
 }
 .hero-venue:hover {
   border-color: var(--gold);
@@ -706,9 +706,7 @@ nav a[aria-current]:after {
   font: 11px var(--sans);
   letter-spacing: 0.015em;
   overflow: hidden;
-  transition:
-    transform 0.25s,
-    box-shadow 0.25s;
+  transition: transform 0.25s;
 }
 .button-gold {
   background: #c4a56f;
@@ -747,26 +745,6 @@ nav a[aria-current]:after {
   line-height: 1.6;
   color: #82715c;
   margin-top: 24px;
-}
-.motion-toggle {
-  position: fixed;
-  bottom: 22px;
-  right: 24px;
-  z-index: 30;
-  background: #faf6f0e8;
-  backdrop-filter: blur(10px);
-  border: 1px solid #d1be9d;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 15px;
-  min-height: 44px;
-  border-radius: 40px;
-  font-size: 18px;
-}
-.motion-label {
-  font: 9px var(--sans);
-  letter-spacing: 0.06em;
 }
 footer {
   position: relative;
@@ -948,9 +926,7 @@ footer > span {
   place-items: center;
   position: relative;
   margin: 0 auto;
-  transition:
-    transform 0.4s,
-    box-shadow 0.4s;
+  transition: transform 0.4s;
 }
 .wax-seal:before {
   content: "";
@@ -1108,28 +1084,9 @@ footer > span {
 .gate-heading .eyebrow {
   font-size: 10px;
 }
-.ribbon-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -30%;
-  width: 480px;
-  max-width: 90%;
-  background: transparent;
-  filter: drop-shadow(0 12px 7px #8d714c26);
-  text-align: center;
-}
-.ribbon-button .eyebrow {
-  display: block;
-  margin-top: 8px;
-  font-size: 10px;
-}
 .bow-art {
   width: 100%;
   transition: transform 0.4s;
-}
-.ribbon-button:hover .bow-art {
-  transform: scale(1.04);
 }
 .gate-backdrop {
   position: absolute;
@@ -1160,7 +1117,7 @@ footer > span {
 .stage-parting .gate-backdrop {
   opacity: 0;
   transform: scale(1.15);
-  transition: all 1.6s;
+  transition: opacity 1.6s;
 }
 .stage-parting {
   animation: opening-fade 1.6s forwards;
@@ -1529,17 +1486,6 @@ footer > span {
     max-width: none;
     left: -40%;
   }
-  .motion-toggle {
-    right: 14px;
-    bottom: 15px;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .motion-label {
-    display: none;
-  }
   .envelope-topline {
     font-size: 8px;
     letter-spacing: 0.14em;
@@ -1596,13 +1542,6 @@ footer > span {
   }
   .gate-pillar {
     width: 30%;
-  }
-  .ribbon-button {
-    top: 49%;
-    width: 370px;
-  }
-  .ribbon-button .eyebrow {
-    font-size: 9px;
   }
   .gate-backdrop {
     inset: 20% -10%;
@@ -1682,15 +1621,10 @@ footer > span {
 .envelope-pattern .lower-floral {
   right: 0;
 }
-.stage-parting .ribbon-button {
-  animation: untie 1s forwards;
-  pointer-events: none;
-}
 @keyframes untie {
   to {
     opacity: 0;
     transform: scaleX(1.4) translateY(40px);
-    filter: blur(6px);
   }
 }
 @media (min-width: 701px) and (max-width: 1599px) {
@@ -1934,10 +1868,9 @@ footer > span {
     transparent 70%
   );
   background-size: 260% 100%;
-  background-position: var(--shine, 50%) 50%;
-  transition:
-    opacity 0.4s,
-    background-position 0.3s;
+  background-position: 50% 50%;
+  transform: translateX(var(--shine-offset, 0%));
+  transition: opacity 0.4s;
 }
 .event-card:hover {
   box-shadow: 0 25px 55px #73553319;
@@ -2017,10 +1950,6 @@ footer > span {
   width: 53px;
   height: 53px;
   opacity: 0.7;
-}
-.motion-toggle {
-  bottom: 25px;
-  right: 100px;
 }
 .audio-controls {
   position: fixed;
@@ -2111,9 +2040,7 @@ footer > span {
   opacity: 1;
 }
 .cinematic .envelope-flap {
-  transition:
-    transform 1.5s var(--cinematic-ease),
-    filter 1.5s ease;
+  transition: transform 1.5s var(--cinematic-ease);
   backface-visibility: visible;
 }
 .cinematic .gate-scene {
@@ -2121,8 +2048,9 @@ footer > span {
 }
 .cinematic .gate {
   transition:
-    transform 2s var(--cinematic-ease),
-    opacity 2s ease;
+    transform 2.8s var(--cinematic-ease),
+    opacity 2.8s ease;
+  will-change: transform;
   backface-visibility: hidden;
 }
 .cinematic .ribbon-display {
@@ -2154,7 +2082,6 @@ footer > span {
 .cinematic.stage-flap .envelope-flap,
 .cinematic.stage-transition .envelope-flap {
   transform: rotateX(168deg);
-  filter: drop-shadow(0 20px 18px #92754c33);
 }
 .cinematic.stage-transition .envelope {
   transform: translateY(100%);
@@ -2180,14 +2107,15 @@ footer > span {
   opacity: 0;
   pointer-events: none;
 }
-.stage-parting .ribbon-display > .eyebrow { opacity: 0; transition: opacity .7s; }
+.stage-parting .ribbon-display > .eyebrow {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
 @keyframes seal-lift {
   0% {
     transform: translateZ(0);
-    filter: brightness(1);
   }
   35% {
-    filter: brightness(1.22);
   }
   60% {
     opacity: 0.9;
@@ -2195,7 +2123,6 @@ footer > span {
   100% {
     transform: translateZ(100px) translateY(-28px) rotate(-9deg);
     opacity: 0;
-    filter: brightness(1.1);
   }
 }
 @media (max-width: 700px) {
@@ -2297,10 +2224,6 @@ footer > span {
   .venue-date strong {
     font-size: 12px;
   }
-  .motion-toggle {
-    right: 84px;
-    bottom: 24px;
-  }
   .audio-controls {
     right: 18px;
     bottom: 20px;
@@ -2331,35 +2254,264 @@ footer > span {
 }
 
 /* Shared carved-paper framing: a quiet bridge between the hero and portraits. */
-.countdown-section { padding: 64px 32px; background: #FAF6F0; border: 0; }
-.countdown-frame { position: relative; max-width: 1000px; margin: auto; padding: 64px 40px 48px; border: 1px solid #c8a86b70; background: linear-gradient(135deg,#fffdf77d,#f4eee650,#fffdf77d); box-shadow: 0 18px 50px #8e71490b; }
-.countdown-frame::before { content: ''; position: absolute; inset: 7px; border: 1px solid #c8a86b45; pointer-events: none; }
-.countdown-frame .corner-filigree { pointer-events: none; }
-.countdown-frame .section-lotus { width: 42px; }
-.time-unit { position: relative; border: 0; }
-.time-unit:not(:last-child)::after { content: ''; position: absolute; right: -2px; top: 37%; width: 5px; height: 5px; background: #c8a86b; transform: rotate(45deg); opacity: .65; }
-.gujarati-date { font: italic 18px/1.6 var(--serif); color: #79634c; margin: 10px 0; letter-spacing: .025em; }
-.countdown-ceremony { font: italic 18px var(--serif); margin-top: 8px; }
-.hero-time span, .hero-time strong { display: block; }
-.hero-time strong { font-weight: 500; margin-top: 8px; }
-.ceremony-timeline { list-style: none; padding: 0 0 0 18px; margin: 24px auto 32px; max-width: 360px; border-left: 1px solid #c8a86b66; text-align: left; }
-.ceremony-timeline li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 0; font: 19px/1.35 var(--serif); }
-.ceremony-timeline li::before { content: ''; position: absolute; left: -22px; top: 19px; width: 7px; height: 7px; border: 1px solid #c8a86b; background: #faf6f0; transform: rotate(45deg); }
-.ceremony-timeline time { white-space: nowrap; font-style: italic; color: #79634c; }
-.event-card .event-date .gujarati-date { display: block; margin-top: 8px; }
-.event-location { margin-top: auto; }
-.cinematic .ribbon-display { width: 600px; translate: -50% -35%; }
-.silk-ribbon { width: 100%; overflow: visible; }
-.cinematic.stage-parting .ribbon-display { opacity: 1; transition: none; }
-.stage-untying .ribbon-display > .eyebrow { opacity: 0; transition: opacity 1.8s; }
+.countdown-section {
+  padding: 64px 32px;
+  background: #faf6f0;
+  border: 0;
+}
+.countdown-frame {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+  padding: 64px 40px 48px;
+  border: 1px solid #c8a86b70;
+  background: linear-gradient(135deg, #fffdf77d, #f4eee650, #fffdf77d);
+  box-shadow: 0 18px 50px #8e71490b;
+}
+.countdown-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #c8a86b45;
+  pointer-events: none;
+}
+.countdown-frame .corner-filigree {
+  pointer-events: none;
+}
+.countdown-frame .section-lotus {
+  width: 42px;
+}
+.time-unit {
+  position: relative;
+  border: 0;
+}
+.time-unit:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 37%;
+  width: 5px;
+  height: 5px;
+  background: #c8a86b;
+  transform: rotate(45deg);
+  opacity: 0.65;
+}
+.gujarati-date {
+  font: italic 18px/1.6 var(--serif);
+  color: #79634c;
+  margin: 10px 0;
+  letter-spacing: 0.025em;
+}
+.countdown-ceremony {
+  font: italic 18px var(--serif);
+  margin-top: 8px;
+}
+.hero-time span,
+.hero-time strong {
+  display: block;
+}
+.hero-time strong {
+  font-weight: 500;
+  margin-top: 8px;
+}
+.ceremony-timeline {
+  list-style: none;
+  padding: 0 0 0 18px;
+  margin: 24px auto 32px;
+  max-width: 360px;
+  border-left: 1px solid #c8a86b66;
+  text-align: left;
+}
+.ceremony-timeline li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  font: 19px/1.35 var(--serif);
+}
+.ceremony-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #c8a86b;
+  background: #faf6f0;
+  transform: rotate(45deg);
+}
+.ceremony-timeline time {
+  white-space: nowrap;
+  font-style: italic;
+  color: #79634c;
+}
+.event-card .event-date .gujarati-date {
+  display: block;
+  margin-top: 8px;
+}
+.event-location {
+  margin-top: auto;
+}
+.cinematic .ribbon-display {
+  width: 600px;
+  translate: -50% -35%;
+}
+.silk-ribbon {
+  width: 100%;
+  overflow: visible;
+}
+.cinematic.stage-parting .ribbon-display {
+  opacity: 1;
+  transition: none;
+}
+.stage-untying .ribbon-display > .eyebrow {
+  opacity: 0;
+  transition: opacity 1.8s;
+}
 @media (max-width: 700px) {
-  .countdown-section { padding: 40px 18px; }
-  .countdown-frame { padding: 52px 18px 36px; }
-  .countdown-values { margin: 32px auto 24px; }
-  .countdown-frame .time-number { font-size: clamp(38px, 10vw, 54px); height: 65px; }
-  .countdown-frame .time-unit .eyebrow { font-size: 8px; letter-spacing: .08em; }
-  .countdown-frame .section-aside { font-size: 17px; }
-  .gujarati-date { font-size: 17px; }
-  .ceremony-timeline li { font-size: 17px; gap: 8px; }
-  .cinematic .ribbon-display { width: 500px; max-width: 98%; }
+  .countdown-section {
+    padding: 40px 18px;
+  }
+  .countdown-frame {
+    padding: 52px 18px 36px;
+  }
+  .countdown-values {
+    margin: 32px auto 24px;
+  }
+  .countdown-frame .time-number {
+    font-size: clamp(38px, 10vw, 54px);
+    height: 65px;
+  }
+  .countdown-frame .time-unit .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .countdown-frame .section-aside {
+    font-size: 17px;
+  }
+  .gujarati-date {
+    font-size: 17px;
+  }
+  .ceremony-timeline li {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .cinematic .ribbon-display {
+    width: 500px;
+    max-width: 98%;
+  }
+}
+
+.language-switch {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  background: #faf6f0f5;
+  border: 1px solid #c8a86ba8;
+  border-radius: 30px;
+  box-shadow: 0 3px 12px #765f4012;
+}
+.language-switch button {
+  min-height: 38px;
+  min-width: 42px;
+  padding: 0 11px;
+  border-radius: 24px;
+  font:
+    500 12px/1.5 var(--labels),
+    sans-serif;
+}
+.language-switch button[lang="gu"] {
+  font-family: var(--gujarati), serif;
+}
+.language-switch button[aria-pressed="true"] {
+  background: #ede0c8;
+  color: #594532;
+}
+.site-header {
+  padding-right: 170px;
+}
+html[lang="gu"] {
+  --script: var(--gujarati), serif;
+  --serif: var(--gujarati), serif;
+  --sans: var(--gujarati), serif;
+}
+html[lang="gu"] .eyebrow,
+html[lang="gu"] nav a,
+html[lang="gu"] .full-names,
+html[lang="gu"] .footer-blessing,
+html[lang="gu"] .date-lockup span {
+  letter-spacing: 0.015em;
+  line-height: 1.75;
+}
+html[lang="gu"] .script {
+  line-height: 1.55;
+  font-weight: 400;
+}
+html[lang="gu"] .hero h1 {
+  font-size: clamp(33px, 5.1vw, 78px);
+}
+html[lang="gu"] .section-title,
+html[lang="gu"] footer .script {
+  font-size: clamp(29px, 4.1vw, 57px);
+}
+html[lang="gu"] .gate-heading .script {
+  font-size: clamp(32px, 5vw, 66px);
+}
+html[lang="gu"] .envelope-request {
+  font-size: clamp(24px, 3vw, 45px);
+}
+html[lang="gu"] .portrait h3 {
+  font-size: clamp(25px, 3vw, 46px);
+}
+html[lang="gu"] .hero-parents p,
+html[lang="gu"] .hero-time,
+html[lang="gu"] .invitation-copy {
+  line-height: 1.85;
+}
+html[lang="gu"] .crest-letter {
+  font-family: var(--calligraphy), cursive;
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: auto;
+    min-height: 98px;
+    padding: 8px 20px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-header nav a {
+    display: block;
+    padding: 7px 0;
+  }
+  .language-switch {
+    top: max(8px, env(safe-area-inset-top));
+    right: 12px;
+  }
+  .language-switch button {
+    min-height: 40px;
+  }
+  .envelope-topline {
+    top: 78px;
+  }
+  html[lang="gu"] .hero-parents {
+    max-width: 290px;
+  }
+  html[lang="gu"] .ceremony-timeline li {
+    font-size: 15px;
+  }
+  html[lang="gu"] .event-card h3,
+  html[lang="gu"] .venue-copy h3 {
+    line-height: 1.6;
+  }
 }

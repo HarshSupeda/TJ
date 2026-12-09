@@ -1,6 +1,6 @@
-import { useId } from "react";
+import { memo, useId } from "react";
 
-export function CornerFiligree() {
+const CornerFiligree = memo(function CornerFiligree() {
   return (
     <div className="corner-filigree" aria-hidden="true">
       {[0, 1, 2, 3].map((i) => (
@@ -20,7 +20,8 @@ export function CornerFiligree() {
       ))}
     </div>
   );
-}
+});
+export { CornerFiligree };
 
 function Flower({
   x,
@@ -89,7 +90,7 @@ function Garland({
   );
 }
 
-export function EventArt({ kind }: { kind: string }) {
+const EventArt = memo(function EventArt({ kind }: { kind: string }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -288,10 +289,11 @@ export function EventArt({ kind }: { kind: string }) {
       )}
     </svg>
   );
-}
+});
+export { EventArt };
 
 /** Decorative celebration pavilion, not a claimed architectural portrait of Aneri Heights. */
-export function VenuePavilion() {
+const VenuePavilion = memo(function VenuePavilion() {
   return (
     <svg
       className="pavilion-art"
@@ -299,8 +301,7 @@ export function VenuePavilion() {
       fill="none"
       stroke="#b39870"
       strokeWidth="1"
-      role="img"
-      aria-label="Floral celebration pavilion illustration"
+      aria-hidden="true"
     >
       <path
         d="M90 302h520M110 290h480M130 275h440M153 269V124h394v145M135 124h430L350 43Z"
@@ -338,4 +339,5 @@ export function VenuePavilion() {
       ))}
     </svg>
   );
-}
+});
+export { VenuePavilion };

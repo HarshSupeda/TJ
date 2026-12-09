@@ -1,6 +1,6 @@
-import { useId } from "react";
+import { memo, useId } from "react";
 
-export function Lotus({ className = "" }: { className?: string }) {
+const Lotus = memo(function Lotus({ className = "" }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -15,15 +15,15 @@ export function Lotus({ className = "" }: { className?: string }) {
       <path d="M50 54C20 65 7 47 5 35c19-2 34 4 45 19Zm0 0c30 11 43-7 45-19-19-2-34 4-45 19ZM25 61h50" />
     </svg>
   );
-}
+});
+export { Lotus };
 
-export function Crest({ className = "" }: { className?: string }) {
+const Crest = memo(function Crest({ className = "" }: { className?: string }) {
   return (
     <svg
       className={`crest ${className}`}
       viewBox="0 0 150 160"
-      aria-label="TJ monogram"
-      role="img"
+      aria-hidden="true"
     >
       <g fill="none" stroke="currentColor" strokeWidth=".8">
         <path d="M75 8C53 25 30 20 26 45v59c0 24 31 40 49 48 18-8 49-24 49-48V45c-4-25-27-20-49-37Z" />
@@ -36,14 +36,15 @@ export function Crest({ className = "" }: { className?: string }) {
         ))}
       </g>
       <text x="42" y="108" className="crest-letter">
-        T
+        J
       </text>
       <text x="69" y="117" className="crest-letter">
-        J
+        T
       </text>
     </svg>
   );
-}
+});
+export { Crest };
 
 function Rose({
   x,
@@ -88,40 +89,23 @@ function Rose({
   );
 }
 
-export function Floral({
-  className = "",
-  variant = "canopy",
-}: {
-  className?: string;
-  variant?: "canopy" | "spray";
-}) {
-  const id = useId().replace(/:/g, "");
+// Each spray uses the same engraving. A single definition keeps the complete linework
+// without repeatedly parsing and hydrating hundreds of copies of the flower petals.
+export const FloralDefinitions = memo(function FloralDefinitions() {
   return (
     <svg
-      className={`floral-art ${className}`}
-      viewBox={variant === "canopy" ? "0 0 1000 300" : "0 0 420 500"}
-      fill="none"
       aria-hidden="true"
+      width="0"
+      height="0"
+      style={{ position: "absolute", pointerEvents: "none" }}
     >
       <defs>
-        <linearGradient id={id}>
+        <linearGradient id="jt-sage-wash">
           <stop stopColor="#83977c" />
           <stop offset="1" stopColor="#c6ccba" />
         </linearGradient>
-      </defs>
-      {[0, 1].map((side) => (
-        <g
-          key={side}
-          transform={
-            variant === "canopy"
-              ? side
-                ? "translate(1000 0) scale(-1 1)"
-                : ""
-              : side
-                ? "translate(350 480) rotate(180)"
-                : "translate(30 20)"
-          }
-        >
+        <g id="jt-flower-spray" fill="none">
+          {" "}
           <path
             d="M-25 5Q130 35 320 8M0 0Q55 145 27 280M0 15Q110 40 185 135"
             stroke="#a6ac91"
@@ -134,7 +118,7 @@ export function Floral({
               <g key={i} transform={`translate(${x} ${y}) rotate(${i * 31})`}>
                 <path
                   d="M0 0q-16-35-36-24Q-32 1 0 0q20-27 36-12Q24 12 0 0"
-                  fill={`url(#${id})`}
+                  fill="url(#jt-sage-wash)"
                   opacity=".6"
                 />
                 <path d="M-35-24 0 0 36-12" stroke="#89997c" strokeWidth=".5" />
@@ -176,12 +160,46 @@ export function Floral({
             </g>
           ))}
         </g>
-      ))}
+      </defs>
     </svg>
   );
-}
+});
+const Floral = memo(function Floral({
+  className = "",
+  variant = "canopy",
+}: {
+  className?: string;
+  variant?: "canopy" | "spray";
+}) {
+  const canopy = variant === "canopy";
+  return (
+    <svg
+      className={`floral-art ${className}`}
+      viewBox={canopy ? "0 0 1000 300" : "0 0 420 500"}
+      aria-hidden="true"
+    >
+      <use
+        href="#jt-flower-spray"
+        transform={canopy ? undefined : "translate(30 20)"}
+      />
+      <use
+        href="#jt-flower-spray"
+        transform={
+          canopy
+            ? "translate(1000 0) scale(-1 1)"
+            : "translate(350 480) rotate(180)"
+        }
+      />
+    </svg>
+  );
+});
+export { Floral };
 
-export function Pillar({ className = "" }: { className?: string }) {
+const Pillar = memo(function Pillar({
+  className = "",
+}: {
+  className?: string;
+}) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -233,7 +251,8 @@ export function Pillar({ className = "" }: { className?: string }) {
       </g>
     </svg>
   );
-}
+});
+export { Pillar };
 
 function Shikhar({
   x,
@@ -269,14 +288,17 @@ function Shikhar({
   );
 }
 
-export function Temple({ className = "" }: { className?: string }) {
+const Temple = memo(function Temple({
+  className = "",
+}: {
+  className?: string;
+}) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
       className={`temple-art ${className}`}
       viewBox="0 0 1000 500"
-      role="img"
-      aria-label="Original ivory and champagne illustration inspired by the shikhars and carved stone architecture of BAPS Swaminarayan Mandir, Nadiad"
+      aria-hidden="true"
     >
       <defs>
         <linearGradient id={id} x2="0" y2="1">
@@ -369,7 +391,7 @@ export function Temple({ className = "" }: { className?: string }) {
       </g>
     </svg>
   );
-}
+});
+export { Temple };
 
 export { EventArt, CornerFiligree, VenuePavilion } from "./CeremonyArt";
-

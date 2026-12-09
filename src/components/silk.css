@@ -1,0 +1,39 @@
+/* Both layers use the same moving edge so the silk lining follows its face. */
+.silk-face {
+  clip-path: path(
+    "M300 155 C246 108 150 27 105 65 C54 111 160 206 216 183 C257 168 279 159 300 155 C294 151 300 151 300 155 Z"
+  );
+}
+.silk-ribbon[data-untied="true"] .silk-face {
+  animation: silk-uncurl 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.silk-pleats {
+  transform-origin: 298px 154px;
+  transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.silk-ribbon[data-untied="true"] .silk-pleats {
+  transform: rotate(-44deg) scaleX(1.08);
+}
+@keyframes silk-uncurl {
+  0% {
+    clip-path: path(
+      "M300 155 C246 108 150 27 105 65 C54 111 160 206 216 183 C257 168 279 159 300 155 C294 151 300 151 300 155 Z"
+    );
+  }
+  48% {
+    clip-path: path(
+      "M300 155 C236 137 130 107 67 158 C17 201 78 257 142 245 C196 234 251 180 300 169 C304 164 304 159 300 155 Z"
+    );
+  }
+  100% {
+    clip-path: path(
+      "M300 155 C223 169 117 195 36 258 C6 281 30 307 52 290 C128 235 228 207 300 177 C305 170 305 161 300 155 Z"
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk-ribbon * {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

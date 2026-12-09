@@ -2,9 +2,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Crest, Floral, Pillar } from "./Art";
 
+import { useLanguage } from "@/lib/language";
+import LanguageSwitch from "./LanguageSwitch";
 import SilkRibbon from "./SilkRibbon";
 
-type Stage = "sealed" | "seal" | "flap" | "transition" | "gates" | "tension" | "untying" | "parting";
+type Stage =
+  | "sealed"
+  | "seal"
+  | "flap"
+  | "transition"
+  | "gates"
+  | "tension"
+  | "untying"
+  | "parting";
 const choreography: Record<
   Exclude<Stage, "sealed">,
   { duration: number; next?: Stage }
@@ -15,7 +25,7 @@ const choreography: Record<
   gates: { duration: 400, next: "tension" },
   tension: { duration: 700, next: "untying" },
   untying: { duration: 1800, next: "parting" },
-  parting: { duration: 2000 },
+  parting: { duration: 2800 },
 };
 
 export default function Opening({
@@ -24,10 +34,12 @@ export default function Opening({
   reduced,
 }: {
   onDone: () => void;
-  onStart: () => void;
+  onStart: (fromScroll?: boolean) => void;
   reduced: boolean;
 }) {
   const [stage, setStage] = useState<Stage>("sealed");
+  const { t } = useLanguage();
+  const touchY = useRef<number | null>(null);
   const started = useRef(false);
   const seal = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -42,10 +54,10 @@ export default function Opening({
     );
     return () => window.clearTimeout(timer);
   }, [stage, reduced, onDone]);
-  function begin() {
+  function begin(fromScroll = false) {
     if (started.current) return;
     started.current = true; // Synchronous guard: a double-tap cannot restart either timeline.
-    onStart(); // audio.play() is called synchronously inside this trusted click gesture.
+    onStart(fromScroll); // audio.play() is called synchronously inside this trusted click gesture.
     setStage("seal");
   }
   const paperVisible = ["sealed", "seal", "flap", "transition"].includes(stage);
@@ -54,9 +66,32 @@ export default function Opening({
       className={`opening cinematic stage-${stage}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Open Tejendra and Jemini's wedding invitation"
+      aria-label={t("Open Jemini and Tejendra’s wedding invitation")}
       tabIndex={-1}
+      onWheel={(event) => {
+        if (event.deltaY > 15) begin(true);
+      }}
+      onTouchStart={(event) => {
+        touchY.current =
+          event.touches.length === 1 ? event.touches[0].clientY : null;
+      }}
+      onTouchMove={(event) => {
+        if (
+          touchY.current !== null &&
+          event.touches.length === 1 &&
+          touchY.current - event.touches[0].clientY > 25
+        )
+          begin(true);
+      }}
       onKeyDown={(event) => {
+        if (
+          ["ArrowDown", " ", "Enter"].includes(event.key) &&
+          !(event.target as Element).closest(".language-switch,.skip-opening")
+        ) {
+          event.preventDefault();
+          begin();
+          return;
+        }
         if (event.key === "Escape") onDone();
         if (event.key !== "Tab") return;
         event.preventDefault();
@@ -77,6 +112,7 @@ export default function Opening({
         ]?.focus();
       }}
     >
+      <LanguageSwitch />
       <div className="gate-scene">
         {["left", "right"].map((side) => (
           <div className={`gate gate-${side}`} key={side}>
@@ -86,16 +122,16 @@ export default function Opening({
           </div>
         ))}
         <div className="gate-heading">
-          <span className="eyebrow">WITH LOVE & BLESSINGS</span>
-          <p className="script">Tejendra & Jemini</p>
+          <span className="eyebrow">{t("WITH LOVE & BLESSINGS")}</span>
+          <p className="script">{t("Jemini & Tejendra")}</p>
         </div>
         <div className="ribbon-display" aria-hidden="true">
           <SilkRibbon phase={stage} />
-          <span className="eyebrow">A BEAUTIFUL BEGINNING</span>
+          <span className="eyebrow">{t("A BEAUTIFUL BEGINNING")}</span>
         </div>
       </div>
       {paperVisible && (
-        <div className="envelope">
+        <div className="envelope" onClick={() => begin()}>
           <div className="envelope-pattern">
             <Floral />
             <Floral className="lower-floral" />
@@ -105,28 +141,30 @@ export default function Opening({
           <div className="envelope-fold envelope-fold-right" />
           <div className="envelope-bottom" />
           <div className="envelope-topline eyebrow">
-            A CELEBRATION OF LOVE & TOGETHERNESS
+            {t("A CELEBRATION OF LOVE & TOGETHERNESS")}
           </div>
           <div className="envelope-center">
             <button
               ref={seal}
               className="wax-seal"
-              onClick={begin}
+              onClick={() => begin()}
               disabled={stage !== "sealed"}
-              aria-label="Tap seal to open the wedding invitation"
+              aria-label={t("Tap seal to open the wedding invitation")}
             >
               <Crest />
             </button>
             <p className="script envelope-request">
-              Requests the pleasure
+              {t("Requests the pleasure")}
               <br />
-              of your company
+              {t("of your company")}
             </p>
-            <span className="eyebrow tap-prompt">TAP SEAL TO OPEN</span>
+            <span className="eyebrow tap-prompt">
+              {t("Tap seal or scroll to open")}
+            </span>
           </div>
           <div className="envelope-foot">
-            <span>TEJENDRA & JEMINI</span>
-            <span>26 · 01 · 2027</span>
+            <span>{t("Jemini & Tejendra")}</span>
+            <span>{t("26 · 01 · 2027")}</span>
           </div>
         </div>
       )}
@@ -135,7 +173,7 @@ export default function Opening({
         disabled={stage !== "sealed"}
         onClick={onDone}
       >
-        Skip introduction
+        {t("Skip introduction")}
       </button>
     </div>
   );

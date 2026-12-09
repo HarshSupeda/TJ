@@ -25,20 +25,20 @@ test("skip link stays outside the viewport until keyboard-focused", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Skip introduction" }).click();
   await page.locator("#venue").scrollIntoViewIfNeeded();
-  const state = await page
-    .locator(".skip-link")
-    .evaluate((el) => ({
-      bottom: el.getBoundingClientRect().bottom,
-      transform: getComputedStyle(el).transform,
-      focused: el === document.activeElement,
-    }));
+  const state = await page.locator(".skip-link").evaluate((el) => ({
+    bottom: el.getBoundingClientRect().bottom,
+    transform: getComputedStyle(el).transform,
+    focused: el === document.activeElement,
+  }));
   expect(state.bottom).toBeLessThan(0);
 });
 
 test("one gesture completes the cinematic opening despite rapid repeated clicks", async ({
   page,
 }) => {
-  await page.route("**/audio/saibo.mp3", route => route.fulfill({status:404,body:""}));
+  await page.route("**/audio/saibo.mp3", (route) =>
+    route.fulfill({ status: 404, body: "" }),
+  );
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -51,11 +51,11 @@ test("one gesture completes the cinematic opening despite rapid repeated clicks"
   await expect(page.locator(".stage-flap")).toBeVisible({ timeout: 3000 });
   await expect(page.locator(".ribbon-display")).toHaveCount(1);
   await expect(page.getByRole("button", { name: /Untie/ })).toHaveCount(0);
-  await expect(page.locator(".stage-tension")).toBeVisible({timeout:5000});
-  await page.screenshot({path:"test-results/silk-tied.png"});
-  await expect(page.locator(".stage-untying")).toBeVisible({timeout:1500});
+  await expect(page.locator(".stage-tension")).toBeVisible({ timeout: 5000 });
+  await page.screenshot({ path: "test-results/silk-tied.png" });
+  await expect(page.locator(".stage-untying")).toBeVisible({ timeout: 1500 });
   await page.waitForTimeout(900);
-  await page.screenshot({path:"test-results/silk-untying.png"});
+  await page.screenshot({ path: "test-results/silk-untying.png" });
   await expect(page.locator(".stage-parting")).toBeVisible({ timeout: 3000 });
   await page.screenshot({ path: "test-results/gates-desktop.png" });
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 4000 });
@@ -69,8 +69,7 @@ test("one gesture completes the cinematic opening despite rapid repeated clicks"
   await expect
     .poll(() => page.locator(".time-unit").last().innerText())
     .not.toBe(before);
-  await page.getByRole("button", { name: "Pause ambient motion" }).click();
-  await expect(page.locator(".ambient canvas")).toHaveCount(0);
+  await expect(page.locator(".motion-toggle")).toHaveCount(0);
   await page.screenshot({ path: "test-results/hero-desktop.png" });
   expect(errors).toEqual([]);
 });
@@ -112,12 +111,12 @@ for (const [width, height] of [
     }
     await expect(
       page.getByRole("link", {
-        name: "Get Directions to BAPS Swaminarayan Mandir, Nadiad",
+        name: "Get Directions · BAPS Swaminarayan Mandir, Nadiad",
       }),
     ).toHaveAttribute("href", mandir);
     await expect(
       page.getByRole("link", {
-        name: "Get Directions to Aneri Heights, Dumral, Nadiad",
+        name: "Get Directions · Aneri Heights, Dumral, Nadiad",
       }),
     ).toHaveAttribute("href", aneri);
     await expect(page.locator('a[href*="api=1"],a[href$=".ics"]')).toHaveCount(
@@ -134,11 +133,19 @@ for (const [width, height] of [
         { exact: false },
       ),
     ).toHaveCount(2);
-    await expect(page.locator(".swatch,.outfit,.countdown-pillar,.audio-mute")).toHaveCount(0);
-    await expect(page.locator(".event-mandva .ceremony-timeline li")).toHaveCount(3);
-    await expect(page.locator(".event-vivah .ceremony-timeline")).toContainText("11:00 AM");
+    await expect(
+      page.locator(".swatch,.outfit,.countdown-pillar,.audio-mute"),
+    ).toHaveCount(0);
+    await expect(
+      page.locator(".event-mandva .ceremony-timeline li"),
+    ).toHaveCount(4);
+    await expect(page.locator(".event-vivah .ceremony-timeline")).toContainText(
+      "11:00 AM",
+    );
     await expect(page.locator(".hero-time")).toContainText("11:00 AM");
-    await expect(page.locator("#countdown .gujarati-date")).toHaveText("Savant 2083, Posh Vad 5");
+    await expect(page.locator("#countdown .gujarati-date")).toHaveText(
+      "Savant 2083, Posh Vad 5",
+    );
     for (const id of [
       "invitation",
       "countdown",
@@ -153,13 +160,11 @@ for (const [width, height] of [
         ),
       ).toBe(true);
       if (width === 390 || width === 1280)
-        await page
-          .locator(`#${id}`)
-          .screenshot({
-            path: `test-results/${id}-${width}.png`,
-            style:
-              ".skip-link,.audio-controls,.motion-toggle{visibility:hidden!important}",
-          });
+        await page.locator(`#${id}`).screenshot({
+          path: `test-results/${id}-${width}.png`,
+          style:
+            ".skip-link,.audio-controls,.motion-toggle{visibility:hidden!important}",
+        });
     }
     await page
       .getByRole("button", { name: "Open the invitation again" })
@@ -258,11 +263,122 @@ test("audio starts on the seal gesture, fades, loops, pauses and resumes with on
   ).toBeVisible();
 });
 
- test("countdown reaches zero at Hast Medap in IST", async ({page}) => {
-  await page.clock.install({time: new Date("2027-01-26T10:59:58+05:30")});
-  await page.emulateMedia({reducedMotion:"reduce"});
+test("countdown reaches zero at Hast Medap in IST", async ({ page }) => {
+  await page.clock.install({ time: new Date("2027-01-26T10:59:58+05:30") });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button",{name:"Skip introduction"}).click();
+  await page.getByRole("button", { name: "Skip introduction" }).click();
   await page.clock.runFor(3000);
-  await expect(page.locator(".time-number")).toHaveText(["00","00","00","00"]);
- });
+  await expect(page.locator(".time-number")).toHaveText([
+    "00",
+    "00",
+    "00",
+    "00",
+  ]);
+});
+
+test("Gujarati persists and every guest-facing section switches in place", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "ગુજરાતી", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "gu");
+  await expect(page.locator(".stage-sealed")).toHaveCount(1);
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "ગુજરાતી", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".opening").dispatchEvent("wheel", { deltaY: 15 });
+  await expect(page.locator(".stage-sealed")).toHaveCount(1);
+  await page.locator(".opening").dispatchEvent("wheel", { deltaY: 34 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator("h1")).toHaveText("જેમિની સંગ તેજેન્દ્ર");
+  await expect(page.locator(".portrait h3")).toHaveText([
+    "જેમિની સુપેડા",
+    "તેજેન્દ્ર ગોર",
+  ]);
+  await expect(page.locator(".event-mandva li").last()).toHaveText(
+    "મામેરુંસવારે ૧૧:૦૦",
+  );
+  await expect(page.locator(".event-card h3")).toHaveText([
+    "મંડપ મુહૂર્ત",
+    "હલ્દી વિધિ",
+    "સંગીત સંધ્યા",
+    "શુભ વિવાહ",
+  ]);
+  await expect(page.locator(".time-number").first()).toHaveText(/[૦-૯]+/);
+  const visibleCopy = await page.locator("main,footer").allInnerTexts();
+  expect(visibleCopy.join(" ").replace(/\b[JT]\b/g, "")).not.toMatch(
+    /[A-Za-z]{2,}/,
+  );
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#countdown").scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  await page.getByRole("button", { name: "EN", exact: true }).click();
+  await expect(page.locator("h1")).toHaveText("Jemini & Tejendra");
+  expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(
+    3,
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("a blocked scroll start retries the track on the next tap", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    let first = true;
+    HTMLMediaElement.prototype.play = function () {
+      if (first) {
+        first = false;
+        return Promise.reject(
+          new DOMException("Gesture required", "NotAllowedError"),
+        );
+      }
+      return play.call(this);
+    };
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".wax-seal")).toBeFocused();
+  await page.locator(".opening").dispatchEvent("wheel", { deltaY: 22 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.locator("#invitation-title").click();
+  await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
+  await page.getByRole("button", { name: "ગુજરાતી", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "સાયબો રોકો" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("keyboard, upward swipe and envelope paper each open the invitation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const trigger of ["Space", "ArrowDown", "Enter", "swipe", "paper"]) {
+    await expect(page.locator(".wax-seal")).toBeFocused();
+    if (trigger === "swipe") {
+      await page
+        .locator(".opening")
+        .dispatchEvent("touchstart", { touches: [{ identifier: 1, clientY: 300 }] });
+      await page
+        .locator(".opening")
+        .dispatchEvent("touchmove", { touches: [{ identifier: 1, clientY: 280 }] });
+      await expect(page.locator(".stage-sealed")).toHaveCount(1);
+      await page
+        .locator(".opening")
+        .dispatchEvent("touchmove", { touches: [{ identifier: 1, clientY: 270 }] });
+    } else if (trigger === "paper") {
+      await page.locator(".envelope").click({ position: { x: 24, y: 240 } });
+    } else {
+      await page.keyboard.press(trigger);
+    }
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page
+      .getByRole("button", { name: "Open the invitation again" })
+      .click();
+  }
+});

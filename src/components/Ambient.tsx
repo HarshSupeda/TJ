@@ -101,6 +101,7 @@ export default function Ambient({
       side: THREE.DoubleSide,
       depthWrite: false,
     });
+    material.forceSinglePass = true;
     const maximum = 73,
       dummy = new THREE.Object3D();
     const petals = new THREE.InstancedMesh(geometry, material, maximum);
@@ -174,10 +175,7 @@ export default function Ambient({
     };
     function draw(time: number) {
       frame = requestAnimationFrame(draw);
-      if (document.hidden) {
-        previous = time;
-        return;
-      }
+
       const dt = Math.min((time - (previous || time)) / 1000, 0.05);
       previous = time;
       elapsed += dt;
@@ -225,7 +223,13 @@ export default function Ambient({
       motes.rotation.z = elapsed * 0.006;
       renderer.render(scene, camera);
     }
-    frame = requestAnimationFrame(draw);
+    const visibility = () => {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (!document.hidden) frame = requestAnimationFrame(draw);
+    };
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", pointer, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -234,6 +238,7 @@ export default function Ambient({
     });
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", pointer);
       window.removeEventListener("scroll", onScroll);
