@@ -98,6 +98,6 @@ Browser tests run in desktop Chrome with mobile viewport emulation. Physical iOS
 
 The hero artwork now participates in document flow, with a 48px desktop / 40px mobile margin below the timing block. Celebration cards use double borders, corner filigree, arched illustration panels and bilingual ceremony schedules. Both venue cards stack on phones. All directions links use the two venue URLs in the wedding data. The calendar feature and its public file have been removed.
 
-The countdown targets 26 January 2027 at 11:00 AM IST (Hast Medap); Jaan begins at 9:00 AM. Gujarati calendar labels are supplied by the family. The automatic opening includes a 0.7-second tension release, 1.8-second physical bow untying, and 2.8-second gate reveal. No secondary audio or synthesized sound effects are used.
+The countdown targets 26 January 2027 at 11:00 AM IST (Hast Melap); Jaan begins at 9:00 AM. Gujarati calendar labels are supplied by the family. The automatic opening includes a 0.7-second tension release, 1.8-second physical bow untying, and 2.8-second gate reveal. No secondary audio or synthesized sound effects are used.
 
 The language pill switches between English and Gujarati and remembers the selection on the guest’s device. Edit guest-facing translations in src/lib/language.ts and ceremony data in src/lib/wedding.ts. A scroll gesture that encounters an audio autoplay restriction retries playback on the next tap.
