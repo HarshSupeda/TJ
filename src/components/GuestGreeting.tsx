@@ -35,7 +35,7 @@ function Personalized({ envelope }: { envelope: boolean }) {
       <strong dir="auto">{name}</strong>
       {gu
         ? ", આપશ્રીનું હાર્દિક સ્વાગત છે. અમારા આંગણે આયોજિત આ શુભ પ્રસંગે આપશ્રીને સપરિવાર પધારવા ભાવભર્યું આમંત્રણ છે."
-        : ", we warmly welcome you and joyfully request the pleasure of your gracious presence to celebrate the wedding of"}
+        : ", we warmly welcome you and joyfully request the pleasure of your gracious presence to celebrate"}
     </p>
   );
 }

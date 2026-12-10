@@ -4,13 +4,20 @@ import {
   Montserrat,
   Pinyon_Script,
   Noto_Serif_Gujarati,
+  Rasa,
+  Hind_Vadodara,
 } from "next/font/google";
 import "./globals.css";
+import "./gujarati.css";
 const gujarati = Noto_Serif_Gujarati({
   subsets: ["gujarati"],
   variable: "--gujarati",
   display: "swap",
 });
+// The original Gujarati face remains available to the language pill in English.
+const guDisplay = Rasa({ subsets: ["gujarati"], weight: ["300", "400", "500"], variable: "--font-gu-display", display: "swap", preload: false });
+const guBody = Noto_Serif_Gujarati({ subsets: ["gujarati", "latin"], weight: ["300", "400"], variable: "--font-gu-serif", display: "swap", preload: false });
+const guLabels = Hind_Vadodara({ subsets: ["gujarati"], weight: ["300", "400"], variable: "--font-gu-sans", display: "swap", preload: false });
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
@@ -62,6 +69,9 @@ export default function RootLayout({
       lang="en"
       className={[
         gujarati.variable,
+        guDisplay.variable,
+        guBody.variable,
+        guLabels.variable,
         serif.variable,
         script.variable,
         sans.variable,

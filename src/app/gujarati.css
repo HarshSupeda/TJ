@@ -1,0 +1,120 @@
+/* Language-specific type scale. No selector in this sheet targets English. */
+html[lang="gu"] {
+  --script: var(--font-gu-display), serif;
+  --serif: var(--font-gu-serif), serif;
+  --sans: var(--font-gu-sans), sans-serif;
+  --gu-ink: #5a4837;
+  --gu-body: #695747;
+  --gu-secondary: #82705e;
+  --gu-hero: 2.5rem;
+  --gu-title: 1.85rem;
+  --gu-date: 3.25rem;
+  --gu-name: 1.35rem;
+  --gu-copy: 15px;
+  --gu-label: 12.5px;
+  --gu-parent: 13.5px;
+  --gu-measure: 34ch;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 640px) {
+  html[lang="gu"] {
+    --gu-hero: 3.4rem;
+    --gu-title: 2.25rem;
+    --gu-date: 4rem;
+    --gu-name: 1.55rem;
+    --gu-copy: 16.5px;
+    --gu-label: 13.5px;
+    --gu-parent: 14.5px;
+    --gu-measure: 40ch;
+  }
+}
+@media (min-width: 768px) {
+  html[lang="gu"] {
+    --gu-hero: 4.25rem;
+    --gu-title: 2.65rem;
+    --gu-date: 4.75rem;
+    --gu-name: 1.75rem;
+    --gu-copy: 18px;
+    --gu-measure: 46ch;
+  }
+}
+html[lang="gu"] body {
+  font-family: var(--serif);
+  font-weight: 300;
+  color: var(--gu-body);
+}
+html[lang="gu"] .hero h1 {
+  font: 300 var(--gu-hero)/1.22 var(--script);
+  letter-spacing: normal;
+  color: var(--gu-ink);
+}
+html[lang="gu"] .hero h1 .gu-connector {
+  display: inline-block;
+  margin: 0 .24em;
+  font: 300 clamp(1.25rem, 3vw, 1.6rem)/1.4 var(--script);
+  color: #a48450;
+}
+@media (max-width: 639px) {
+  html[lang="gu"] .hero h1 .gu-connector { display: block; margin: .15em auto; }
+}
+html[lang="gu"] :is(.section-title,.gate-heading .script,footer .script,.envelope-request) {
+  font: 300 var(--gu-title)/1.3 var(--script);
+  letter-spacing: normal;
+  color: var(--gu-ink);
+}
+html[lang="gu"] .date-lockup strong,
+html[lang="gu"] .countdown-frame .time-number {
+  font: 300 var(--gu-date)/1.24 var(--script);
+  color: var(--gu-ink);
+  height: auto;
+  letter-spacing: normal;
+}
+html[lang="gu"] .countdown-frame .time-number {
+  font-size: clamp(2rem,7vw,3.8rem);
+}
+html[lang="gu"] :is(.portrait h3,.event-card h3,.venue-copy h3,.hero-parents p > span,.hero-venue) {
+  font: 400 var(--gu-name)/1.4 var(--script);
+  letter-spacing: normal;
+  color: var(--gu-body);
+}
+html[lang="gu"] :is(.event-card h3,.venue-copy h3) {color: var(--gu-ink);}
+html[lang="gu"] :is(.guest-welcome,.invitation-copy,.guest-nameplate em,.event-caption,.portrait-caption,.venue-note,.section-aside,.section-heading > p:not(.eyebrow)) {
+  font: 300 var(--gu-copy)/1.85 var(--serif);
+  color: var(--gu-body);
+  letter-spacing: normal;
+}
+html[lang="gu"] :is(.invitation-copy,.guest-welcome) {
+  max-width: var(--gu-measure);
+  margin-inline: auto;
+}
+html[lang="gu"] .guest-welcome strong {font: inherit; color: inherit;}
+html[lang="gu"] :is(.eyebrow,.full-names,.held-at,.invocation,.gujarati-date,.date-lockup > span,.envelope-foot,.hero-time,.countdown-ceremony,.event-date,.ceremony-timeline li,.event-map,.venue-date,.venue-address,.footer-names,.footer-blessing,.button-context,.skip-opening,.replay,.venue-actions .button) {
+  font: 300 var(--gu-label)/1.65 var(--sans);
+  letter-spacing: normal;
+  color: var(--gu-secondary);
+}
+html[lang="gu"] :is(.eyebrow,.full-names,.held-at) {color: #8a7660;}
+html[lang="gu"] :is(.hero-parents p,.parent-attribution) {
+  font: 300 var(--gu-parent)/1.7 var(--sans);
+  letter-spacing: normal;
+  color: #7d6b59;
+}
+html[lang="gu"] :is(.event-date span,.hero-time strong,.hero-time span,.venue-date strong,.venue-date span,.ceremony-timeline time,.event-map span,.envelope-foot span) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+}
+html[lang="gu"] .site-header nav a,
+html[lang="gu"] .language-switch button[lang="gu"] {
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--gu-body);
+}
+html[lang="gu"] .countdown-frame .time-unit .eyebrow {
+  font: 300 var(--gu-label)/1.65 var(--sans);
+  color: #8a7660;
+  letter-spacing: normal;
+}

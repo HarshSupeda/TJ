@@ -333,7 +333,7 @@ export default function Invitation() {
                 {t("THE WEDDING CELEBRATION OF")}
               </p>
               <h1 id="invitation-title" tabIndex={-1} className="script">
-                {t("Jemini & Tejendra")}
+                {language === "gu" ? <>જેમિની{" "}<span className="gu-connector">સંગ</span>{" "}તેજેન્દ્ર</> : t("Jemini & Tejendra")}
               </h1>
               <p className="full-names">
                 {language === "gu"
