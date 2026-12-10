@@ -2543,3 +2543,12 @@ html[lang="gu"] :is(.eyebrow,.gujarati-date,.parent-attribution,.ceremony-timeli
   line-height:1.65;
 }
 :is(.gujarati-date,.parent-attribution,.ceremony-timeline time,.event-map span,.venue-note) { color:#5c4b3b; }
+
+@media (min-width:768px) {
+  html[lang="gu"] .site-header nav a {font-size:15px;font-weight:500;letter-spacing:normal;line-height:1.15;}
+}
+.language-switch button[lang="gu"] {font-size:13px;letter-spacing:normal;}
+.guest-nameplate {position:absolute;bottom:calc(100% + 12px);width:100%;color:#735b3e;overflow-wrap:anywhere;}
+.guest-nameplate em {display:block; margin-top:3px; font:italic clamp(15px,2vw,22px)/1.35 var(--serif);}
+.guest-welcome {max-width:40ch; margin:15px auto; font:italic clamp(16px,2vw,21px)/1.55 var(--serif);overflow-wrap:anywhere;}
+.guest-welcome strong {font-weight:600;}

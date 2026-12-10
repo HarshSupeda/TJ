@@ -32,7 +32,8 @@ The Sites deployment is private by default. Its source identity is in `.openai/h
 - Parent attributions are in `src/lib/wedding.ts` and appear in both the hero and portraits. Optional short captions remain in `src/components/Invitation.tsx`.
 - Colors, responsive layouts, paper folds, foil, and 3D gates: `src/app/globals.css`. Tailwind 4 theme tokens are configured with `@theme inline`; PostCSS is configured in `postcss.config.mjs`.
 - Temple, floral, lotus, crest, pillar, and event illustrations: `src/components/Art.tsx`.
-- Music: place your Saibo by Kirtidan Gadhvi recording at `public/audio/saibo.mp3`. The supplied recording is included. Playback starts synchronously from the envelope gesture, loops, and fades from zero to 55% in 2.5 seconds. Web Audio gain supports the fade on iOS; an element-volume fallback handles other environments. The single play/pause control reflects media events. A missing file or blocked playback never stops the invitation.
+- Music: English uses `public/audio/AngelBaby.mp3` and Gujarati uses `public/audio/saibo.mp3`. Opening the seal starts a two-second fade. Language changes fade out for 450 ms and fade in for 600 ms through one player.
+- Personalized invitations: append `?guest=Patel+Family` to the invitation URL. The aliases `to` and `name` also work with Unicode names.
 - Social preview: `public/og-image.png` and its editable SVG source. No real portraits have been fabricated.
 
 The mandir artwork is a decorative interpretation, not a measured architectural reproduction. The venue address is based on the [official BAPS Nadiad page](https://www.baps.org/nadiad). Event dates, venue assignment, and times follow the supplied brief; the application does not verify a booking or event access arrangements.

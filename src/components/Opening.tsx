@@ -1,4 +1,5 @@
 "use client";
+import GuestGreeting from "./GuestGreeting";
 import { useEffect, useRef, useState } from "react";
 import { Crest, Floral, Pillar } from "./Art";
 
@@ -144,6 +145,7 @@ export default function Opening({
             {t("A CELEBRATION OF LOVE & TOGETHERNESS")}
           </div>
           <div className="envelope-center">
+            <GuestGreeting envelope />
             <button
               ref={seal}
               className="wax-seal"

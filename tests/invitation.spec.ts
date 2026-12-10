@@ -36,7 +36,7 @@ test("skip link stays outside the viewport until keyboard-focused", async ({
 test("one gesture completes the cinematic opening despite rapid repeated clicks", async ({
   page,
 }) => {
-  await page.route("**/audio/saibo.mp3", (route) =>
+  await page.route("**/audio/AngelBaby.mp3", (route) =>
     route.fulfill({ status: 404, body: "" }),
   );
   const errors: string[] = [];
@@ -63,7 +63,7 @@ test("one gesture completes the cinematic opening despite rapid repeated clicks"
   await expect(page.locator("#invitation-title")).toBeFocused();
   await expect(page.getByRole("status")).toContainText("Music unavailable");
   await expect(
-    page.getByRole("button", { name: "Play Saibo", exact: true }),
+    page.getByRole("button", { name: "Play AngelBaby", exact: true }),
   ).toBeVisible();
   const before = await page.locator(".time-unit").last().innerText();
   await expect
@@ -198,7 +198,7 @@ function silentWave() {
 test("audio starts on the seal gesture, fades, loops, pauses and resumes with one control", async ({
   page,
 }) => {
-  await page.route("**/audio/saibo.mp3", (route) =>
+  await page.route("**/audio/AngelBaby.mp3", (route) =>
     route.fulfill({
       status: 200,
       contentType: "audio/wav",
@@ -253,13 +253,13 @@ test("audio starts on the seal gesture, fades, loops, pauses and resumes with on
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 10000 });
   await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
   await expect(page.locator(".audio-controls button")).toHaveCount(1);
-  await page.getByRole("button", { name: "Pause Saibo", exact: true }).click();
+  await page.getByRole("button", { name: "Pause AngelBaby", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Play Saibo", exact: true }),
+    page.getByRole("button", { name: "Play AngelBaby", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Play Saibo", exact: true }).click();
+  await page.getByRole("button", { name: "Play AngelBaby", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Pause Saibo", exact: true }),
+    page.getByRole("button", { name: "Pause AngelBaby", exact: true }),
   ).toBeVisible();
 });
 
@@ -303,7 +303,7 @@ test("Gujarati persists and every guest-facing section switches in place", async
     "મામેરુંસવારે ૧૧:૦૦",
   );
   await expect(page.locator(".event-card h3")).toHaveText([
-    "મંડપ મુહૂર્ત",
+    "પવિત્ર વિધિઓ",
     "હલ્દી વિધિ",
     "સંગીત સંધ્યા",
     "શુભ વિવાહ",

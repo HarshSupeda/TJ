@@ -1,4 +1,5 @@
 "use client";
+import GuestGreeting from "./GuestGreeting";
 import {
   useCallback,
   useEffect,
@@ -327,6 +328,7 @@ export default function Invitation() {
               </p>
               <Lotus className="hero-lotus" />
               <Crest className="hero-crest" />
+            <GuestGreeting />
               <p className="eyebrow wedding-intro">
                 {t("THE WEDDING CELEBRATION OF")}
               </p>
@@ -371,7 +373,7 @@ export default function Invitation() {
               </a>
               <p className="hero-time">
                 <span>{t("Wedding Jaan Start · 9:00 AM IST")}</span>
-                <strong>{t("Wedding (Hast Medap) · 11:00 AM IST")}</strong>
+                <strong>{t("Wedding (Hast Melap) · 11:00 AM IST")}</strong>
               </p>
             </div>
             <motion.div
@@ -393,7 +395,7 @@ export default function Invitation() {
               <p className="eyebrow">{t("UNTIL 26 JANUARY 2027")}</p>
               <p className="gujarati-date">{t(wedding.gujaratiDate)}</p>
               <p className="countdown-ceremony">
-                {t("Wedding (Hast Medap) · 11:00 AM IST")}
+                {t("Wedding (Hast Melap) · 11:00 AM IST")}
               </p>
               <Countdown />
               <p className="section-aside">

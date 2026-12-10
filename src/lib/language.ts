@@ -88,7 +88,9 @@ const gujarati = {
   "Music unavailable": "સંગીત ઉપલબ્ધ નથી",
   "Pause Saibo": "સાયબો રોકો",
   "Play Saibo": "સાયબો વગાડો",
-  "Mandva Murat": "મંડપ મુહૂર્ત",
+  "Play AngelBaby":"એન્જલ બેબી વગાડો",
+  "Pause AngelBaby":"એન્જલ બેબી રોકો",
+  "Sacred Rituals": "પવિત્ર વિધિઓ",
   "Monday, 25th January 2027": "સોમવાર, ૨૫ જાન્યુઆરી ૨૦૨૭",
   "Tuesday, 26th January 2027": "મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭",
   "9:00 AM": "સવારે ૯:૦૦",
@@ -119,7 +121,7 @@ const gujarati = {
   "Dumral, Nadiad, Gujarat": "ડુમરાલ, નડિયાદ, ગુજરાત",
   "Shubh Vivah (Wedding Ceremony)": "શુભ વિવાહ અને હસ્તમેળાપ",
   "Sacred Rituals, Haldi & Sangeet Ceremonies":
-    "મંડપ મુહૂર્ત, હલ્દી વિધિ અને સંગીત સંધ્યા",
+    "પવિત્ર વિધિઓ, હલ્દી વિધિ અને સંગીત સંધ્યા",
   "26th January 2027 · Jaan Start: 9:00 AM · Hast Melap: 11:00 AM":
     "૨૬ જાન્યુઆરી ૨૦૨૭ · જાન પ્રસ્થાન સવારે ૯:૦૦ · હસ્તમેળાપ સવારે ૧૧:૦૦",
   "25th January 2027": "૨૫ જાન્યુઆરી ૨૦૨૭",

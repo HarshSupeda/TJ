@@ -1,1 +1,1 @@
-Place or replace the supplied Saibo recording at public/audio/saibo.mp3. It starts with the envelope gesture, loops, and fades to 55% over 2.5 seconds. The single floating button pauses/resumes it. Other audio assets are preserved but are not loaded by the application.
+English uses AngelBaby.mp3. Gujarati uses saibo.mp3. Preserve filename casing when replacing either recording.

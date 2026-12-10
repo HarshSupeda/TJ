@@ -41,7 +41,7 @@ export const events = [
     name: "Sacred Rituals",
     date: "Monday, 25th January 2027",
     gujaratiDate: "Savant 2083, Posh Vad 3",
-    time: "9:45 AM",
+    time: "9:00 AM",
     schedule: [
       { name: "Ganesh Sthapna", time: "9:00 AM" },
       { name: "Mandap Murat", time: "9:45 AM" },
