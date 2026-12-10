@@ -42,7 +42,7 @@ const gujarati = {
   "BAPS Swaminarayan Mandir, Nadiad": "બી.એ.પી.એસ. સ્વામિનારાયણ મંદિર, નડિયાદ",
   "Aneri Heights, Dumral, Nadiad": "અનેરી હાઇટ્સ, ડુમરાલ, નડિયાદ",
   "Wedding Jaan Start · 9:00 AM IST": "જાન પ્રસ્થાન · સવારે ૯:૦૦ વાગ્યે",
-  "Wedding (Hast Medap) · 11:00 AM IST": "હસ્તમેળાપ · સવારે ૧૧:૦૦ વાગ્યે",
+  "Wedding (Hast Melap) · 11:00 AM IST": "હસ્તમેળાપ · સવારે ૧૧:૦૦ વાગ્યે",
   "THE BEGINNING OF FOREVER": "સહજીવનનો આરંભ",
   Countdown: "મંગળ ઘડીની પ્રતીક્ષા",
   "UNTIL 26 JANUARY 2027": "૨૬ જાન્યુઆરી ૨૦૨૭ સુધી",
@@ -105,7 +105,7 @@ const gujarati = {
   "Sangeet Ceremony": "સંગીત સંધ્યા",
   "Shubh Vivah": "શુભ વિવાહ",
   "Wedding Jaan Start": "જાન પ્રસ્થાન",
-  "Wedding (Hast Medap)": "હસ્તમેળાપ",
+  "Wedding (Hast Melap)": "હસ્તમેળાપ",
   "Sacred morning blessings & traditional Gujarati mandap rituals.":
     "ગણેશજીની સ્થાપના અને મંડપ મુહૂર્તના મંગળ સંસ્કાર.",
   "Sunlit floral showers & joyful turmeric traditions.":
@@ -118,9 +118,9 @@ const gujarati = {
     "યોગી ફાર્મ, પીપળગ રોડ, નડિયાદ, ગુજરાત ૩૮૭૦૦૧",
   "Dumral, Nadiad, Gujarat": "ડુમરાલ, નડિયાદ, ગુજરાત",
   "Shubh Vivah (Wedding Ceremony)": "શુભ વિવાહ અને હસ્તમેળાપ",
-  "Mandva Murat, Haldi & Sangeet Ceremonies":
+  "Sacred Rituals, Haldi & Sangeet Ceremonies":
     "મંડપ મુહૂર્ત, હલ્દી વિધિ અને સંગીત સંધ્યા",
-  "26th January 2027 · Jaan Start: 9:00 AM · Hast Medap: 11:00 AM":
+  "26th January 2027 · Jaan Start: 9:00 AM · Hast Melap: 11:00 AM":
     "૨૬ જાન્યુઆરી ૨૦૨૭ · જાન પ્રસ્થાન સવારે ૯:૦૦ · હસ્તમેળાપ સવારે ૧૧:૦૦",
   "25th January 2027": "૨૫ જાન્યુઆરી ૨૦૨૭",
   "Please arrive a little early. Kindly dress modestly, remove footwear where indicated, and observe the Mandir’s guidance on photography.":

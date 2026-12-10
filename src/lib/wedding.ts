@@ -20,7 +20,7 @@ export const venues = [
     name: "BAPS Swaminarayan Mandir, Nadiad",
     address: "Yogi Farm, Piplag Road, Nadiad, Gujarat 387001",
     tag: "Shubh Vivah (Wedding Ceremony)",
-    date: "26th January 2027 · Jaan Start: 9:00 AM · Hast Medap: 11:00 AM",
+    date: "26th January 2027 · Jaan Start: 9:00 AM · Hast Melap: 11:00 AM",
     maps: wedding.maps,
     note: "Please arrive a little early. Kindly dress modestly, remove footwear where indicated, and observe the Mandir’s guidance on photography.",
   },
@@ -28,7 +28,7 @@ export const venues = [
     id: "aneri",
     name: "Aneri Heights, Dumral, Nadiad",
     address: "Dumral, Nadiad, Gujarat",
-    tag: "Mandva Murat, Haldi & Sangeet Ceremonies",
+    tag: "Sacred Rituals, Haldi & Sangeet Ceremonies",
     date: "25th January 2027",
     maps: wedding.aneriMaps,
     note: "Join us for morning blessings, an afternoon of haldi, and a joyful evening of music and celebration.",
@@ -38,7 +38,7 @@ const aneri = { venue: venues[1].name, maps: wedding.aneriMaps };
 export const events = [
   {
     id: "mandva",
-    name: "Mandva Murat",
+    name: "Sacred Rituals",
     date: "Monday, 25th January 2027",
     gujaratiDate: "Savant 2083, Posh Vad 3",
     time: "9:45 AM",
@@ -79,7 +79,7 @@ export const events = [
     time: "11:00 AM",
     schedule: [
       { name: "Wedding Jaan Start", time: "9:00 AM" },
-      { name: "Wedding (Hast Medap)", time: "11:00 AM" },
+      { name: "Wedding (Hast Melap)", time: "11:00 AM" },
     ],
     venue: venues[0].name,
     maps: wedding.maps,
