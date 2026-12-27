@@ -32,7 +32,7 @@ The Sites deployment is private by default. Its source identity is in `.openai/h
 - Parent attributions are in `src/lib/wedding.ts` and appear in both the hero and portraits. Optional short captions remain in `src/components/Invitation.tsx`.
 - Colors, responsive layouts, paper folds, foil, and 3D gates: `src/app/globals.css`. Tailwind 4 theme tokens are configured with `@theme inline`; PostCSS is configured in `postcss.config.mjs`.
 - Temple, floral, lotus, crest, pillar, and event illustrations: `src/components/Art.tsx`.
-- Music: English uses `public/audio/AngelBaby.mp3` and Gujarati uses `public/audio/saibo.mp3`. Opening the seal starts a two-second fade. Language changes fade out for 450 ms and fade in for 600 ms through one player.
+- Music: both languages use the recording of “Lover” at `public/audio/Lover.mp3`. The opening gesture starts one looping player with a two-second fade. Changing languages only updates the control labels.
 - Personalized invitations: append `?guest=Patel+Family` to the invitation URL. The aliases `to` and `name` also work with Unicode names.
 - Social preview: `public/og-image.png` and its editable SVG source. No real portraits have been fabricated.
 
@@ -59,7 +59,7 @@ src/
 public/
   fonts/                   Local fonts and license notices
   images/                  Existing photographs and replacement instructions
-  audio/README.txt         Saibo file placement instructions
+  audio/README.txt         Music file placement instructions
   favicon.svg
   og-image.svg
   og-image.png

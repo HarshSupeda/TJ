@@ -1,35 +1,29 @@
-import type { Language } from "./language";
-const tracks = { en: "/audio/AngelBaby.mp3", gu: "/audio/saibo.mp3" } as const;
+// Place the supplied recording of Taylor Swift’s “Lover” at public/audio/Lover.mp3.
+const track = "/audio/Lover.mp3";
+const fadeSeconds = 2;
+const volume = 0.55;
 
-// A single media element owns both sources. A generation invalidates stale
-// play promises and delayed swaps when a guest pauses or changes language.
 export class WeddingPlayer {
   private audio = new Audio();
   private context?: AudioContext;
   private gain?: GainNode;
   private generation = 0;
-  private timer = 0;
   private frame = 0;
   private retry?: AbortController;
-  private wanted = false;
   private manuallyPaused = false;
-  private selected: Language;
-  private loaded?: Language;
 
   constructor(
-    language: Language,
-    private report: (
-      playing: boolean,
-      unavailable: boolean,
-      source: Language,
-    ) => void,
+    private report: (playing: boolean, unavailable: boolean) => void,
   ) {
-    this.selected = language;
     this.audio.preload = "none";
     this.audio.loop = true;
+    this.audio.src = track;
     this.audio.onplaying = () => this.status();
     this.audio.onpause = () => this.status();
-    this.audio.onerror = () => this.status(true);
+    this.audio.onerror = () => {
+      this.cancel();
+      this.status(true);
+    };
     try {
       const Ctx =
         window.AudioContext ||
@@ -49,44 +43,32 @@ export class WeddingPlayer {
   }
 
   private status(failed = false) {
-    this.report(
-      !this.audio.paused && !failed,
-      failed,
-      this.loaded ?? this.selected,
-    );
+    const unavailable = failed || !!this.audio.error;
+    this.report(!this.audio.paused && !unavailable, unavailable);
   }
 
   private cancel() {
     ++this.generation;
-    clearTimeout(this.timer);
     cancelAnimationFrame(this.frame);
     this.retry?.abort();
     this.retry = undefined;
-    if (this.gain && this.context) {
-      const gain = this.gain.gain,
-        now = this.context.currentTime,
-        current = gain.value;
-      gain.cancelScheduledValues(now);
-      gain.setValueAtTime(current, now);
+    if (this.context && this.gain) {
+      this.gain.gain.cancelScheduledValues(this.context.currentTime);
     }
   }
 
-  private fade(target: number, duration: number, fromZero = false) {
-    const gain = this.gain?.gain;
-    if (gain && this.context) {
+  private fadeIn() {
+    if (this.gain && this.context) {
       const now = this.context.currentTime;
-      const start = fromZero ? 0 : gain.value;
-      gain.cancelScheduledValues(now);
-      gain.setValueAtTime(start, now);
-      gain.linearRampToValueAtTime(target, now + duration / 1000);
+      this.gain.gain.setValueAtTime(0, now);
+      this.gain.gain.linearRampToValueAtTime(volume, now + fadeSeconds);
       return;
     }
-    const start = fromZero ? 0 : this.audio.volume,
-      begin = performance.now();
-    this.audio.volume = start;
+    this.audio.volume = 0;
+    const begin = performance.now();
     const step = (now: number) => {
-      const t = Math.min(1, (now - begin) / duration);
-      this.audio.volume = start + (target - start) * t;
+      const t = Math.max(0, Math.min(1, (now - begin) / (fadeSeconds * 1000)));
+      this.audio.volume = volume * t;
       if (t < 1) this.frame = requestAnimationFrame(step);
     };
     this.frame = requestAnimationFrame(step);
@@ -112,67 +94,39 @@ export class WeddingPlayer {
       });
   }
 
-  play(fromScroll = false, duration = 2000) {
+  private play(fromScroll = false) {
     this.cancel();
-    this.wanted = true;
     this.manuallyPaused = false;
     const generation = this.generation;
-    if (this.loaded !== this.selected) {
-      this.audio.pause();
-      this.loaded = this.selected;
-      this.audio.src = tracks[this.selected];
-    } else if (this.audio.error) this.audio.load();
+    if (this.audio.error) this.audio.load();
     if (fromScroll && this.context?.state === "suspended") this.onNextTap();
-    void this.context?.resume().catch(() => {});
-    this.fade(0.55, duration, true);
-    void this.audio
-      .play()
+    // Start both calls synchronously to preserve the browser’s user activation.
+    const resumed = this.context?.resume();
+    this.fadeIn();
+    void Promise.all([this.audio.play(), resumed])
       .then(() => {
         if (generation !== this.generation) return;
-        if (!this.context || this.context.state === "running") {
-          this.retry?.abort();
-          this.retry = undefined;
-        }
+        this.retry?.abort();
+        this.retry = undefined;
         this.status();
       })
       .catch((err: DOMException) => {
         if (generation !== this.generation) return;
         if (fromScroll && err.name === "NotAllowedError") this.onNextTap();
-        else {
-          this.wanted = false;
-          this.status(true);
-        }
+        else this.status(true);
       });
   }
 
-  select(language: Language) {
-    if (this.selected === language) return;
-    this.selected = language;
-    if (!this.wanted || this.retry) return;
-    this.cancel();
-    if (this.loaded === language && !this.audio.paused) {
-      this.fade(0.55, 600);
-      return;
-    }
-    if (this.audio.paused) {
-      this.play(true, 600);
-      return;
-    }
-    this.fade(0, 450);
-    this.timer = window.setTimeout(() => this.play(true, 600), 450);
+  open(scroll: boolean) {
+    if (this.audio.paused && !this.manuallyPaused) this.play(scroll);
   }
 
-  open(language: Language, scroll: boolean) {
-    this.select(language);
-    if (!this.wanted && !this.manuallyPaused) this.play(scroll);
-  }
   toggle() {
-    if (this.audio.paused) {
+    if (this.audio.paused || this.retry) {
       this.play();
       return;
     }
     this.cancel();
-    this.wanted = false;
     this.manuallyPaused = true;
     this.audio.pause();
     this.status();

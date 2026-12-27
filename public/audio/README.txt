@@ -1,1 +1,1 @@
-English uses AngelBaby.mp3. Gujarati uses saibo.mp3. Preserve filename casing when replacing either recording.
+Place Taylor Swift’s “Lover” at public/audio/Lover.mp3. Both languages use this file.

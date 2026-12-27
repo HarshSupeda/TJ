@@ -1,0 +1,55 @@
+.prompt {
+  position: fixed;
+  z-index: 30;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  /* Reserve the floating audio control's footprint plus a finger-width gap. */
+  max-width: calc(100% - 176px);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #c8a86b;
+  border-radius: 999px;
+  background: rgb(250 246 240 / 96%);
+  box-shadow: 0 5px 18px #76593419;
+  color: #5c4b3b;
+  font: 500 12px/1.45 var(--sans);
+  letter-spacing: normal;
+}
+
+.prompt:lang(gu) {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.prompt svg {
+  flex: none;
+  color: #a68652;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prompt svg {
+    animation: glide 1.9s ease-in-out infinite;
+  }
+}
+
+@keyframes glide {
+  0%,
+  100% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+}

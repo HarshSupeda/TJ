@@ -32,6 +32,7 @@ import {
 } from "./Art";
 import { countdown, events, venues, wedding } from "@/lib/wedding";
 import Opening from "./Opening";
+import ExplorePrompt from "./ExplorePrompt";
 import { AudioControls, useWeddingAudio } from "./WeddingAudio";
 const Ambient = dynamic(() => import("./Ambient"), { ssr: false });
 
@@ -583,6 +584,7 @@ export default function Invitation() {
           </span>
         </footer>
         <AudioControls audio={audio} />
+        {opened && <ExplorePrompt />}
       </div>
       {!opened && (
         <Opening

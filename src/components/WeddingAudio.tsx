@@ -3,25 +3,15 @@ import { useLanguage } from "@/lib/language";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WeddingPlayer } from "@/lib/wedding-player";
 export function useWeddingAudio() {
-  const { language } = useLanguage();
   const player = useRef<WeddingPlayer | null>(null);
-  const [state, setState] = useState({
-    playing: false,
-    unavailable: false,
-    source: language,
-  });
+  const [state, setState] = useState({ playing: false, unavailable: false });
   const getPlayer = useCallback(
     () =>
-      (player.current ??= new WeddingPlayer(
-        language,
-        (playing, unavailable, source) =>
-          setState({ playing, unavailable, source }),
+      (player.current ??= new WeddingPlayer((playing, unavailable) =>
+        setState({ playing, unavailable }),
       )),
-    [language],
+    [],
   );
-  useEffect(() => {
-    player.current?.select(language);
-  }, [language]);
   useEffect(
     () => () => {
       player.current?.dispose();
@@ -31,7 +21,7 @@ export function useWeddingAudio() {
   );
   return {
     ...state,
-    start: (scroll = false) => getPlayer().open(language, scroll),
+    start: (scroll = false) => getPlayer().open(scroll),
     toggle: () => getPlayer().toggle(),
   };
 }
@@ -40,17 +30,8 @@ export function AudioControls({
 }: {
   audio: ReturnType<typeof useWeddingAudio>;
 }) {
-  const { t, language } = useLanguage();
-  const source = audio.playing ? audio.source : language;
-  const label = t(
-    source === "en"
-      ? audio.playing
-        ? "Pause AngelBaby"
-        : "Play AngelBaby"
-      : audio.playing
-        ? "Pause Saibo"
-        : "Play Saibo",
-  );
+  const { t } = useLanguage();
+  const label = t(audio.playing ? "Pause Lover" : "Play Lover");
   return (
     <div className="audio-controls" aria-label={t("Background music controls")}>
       <span className="sr-only" role="status">

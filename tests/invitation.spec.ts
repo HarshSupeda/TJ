@@ -36,7 +36,7 @@ test("skip link stays outside the viewport until keyboard-focused", async ({
 test("one gesture completes the cinematic opening despite rapid repeated clicks", async ({
   page,
 }) => {
-  await page.route("**/audio/AngelBaby.mp3", (route) =>
+  await page.route("**/audio/Lover.mp3", (route) =>
     route.fulfill({ status: 404, body: "" }),
   );
   const errors: string[] = [];
@@ -63,7 +63,7 @@ test("one gesture completes the cinematic opening despite rapid repeated clicks"
   await expect(page.locator("#invitation-title")).toBeFocused();
   await expect(page.getByRole("status")).toContainText("Music unavailable");
   await expect(
-    page.getByRole("button", { name: "Play AngelBaby", exact: true }),
+    page.getByRole("button", { name: "Play Lover", exact: true }),
   ).toBeVisible();
   const before = await page.locator(".time-unit").last().innerText();
   await expect
@@ -178,7 +178,7 @@ for (const [width, height] of [
 
 // A silent WAV response tests the actual media pipeline; it is not shipped as a replacement song.
 function silentWave() {
-  const samples = 8000 * 10,
+  const samples = 8000 * 60,
     data = Buffer.alloc(44 + samples * 2);
   data.write("RIFF");
   data.writeUInt32LE(data.length - 8, 4);
@@ -198,7 +198,7 @@ function silentWave() {
 test("audio starts on the seal gesture, fades, loops, pauses and resumes with one control", async ({
   page,
 }) => {
-  await page.route("**/audio/AngelBaby.mp3", (route) =>
+  await page.route("**/audio/Lover.mp3", (route) =>
     route.fulfill({
       status: 200,
       contentType: "audio/wav",
@@ -253,13 +253,13 @@ test("audio starts on the seal gesture, fades, loops, pauses and resumes with on
   await expect(page.getByRole("dialog")).toHaveCount(0, { timeout: 10000 });
   await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
   await expect(page.locator(".audio-controls button")).toHaveCount(1);
-  await page.getByRole("button", { name: "Pause AngelBaby", exact: true }).click();
+  await page.getByRole("button", { name: "Pause Lover", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Play AngelBaby", exact: true }),
+    page.getByRole("button", { name: "Play Lover", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Play AngelBaby", exact: true }).click();
+  await page.getByRole("button", { name: "Play Lover", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Pause AngelBaby", exact: true }),
+    page.getByRole("button", { name: "Pause Lover", exact: true }),
   ).toBeVisible();
 });
 
@@ -327,6 +327,9 @@ test("Gujarati persists and every guest-facing section switches in place", async
 test("a blocked scroll start retries the track on the next tap", async ({
   page,
 }) => {
+  await page.route("**/audio/Lover.mp3", (route) =>
+    route.fulfill({ contentType: "audio/wav", body: silentWave() }),
+  );
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;
     let first = true;
@@ -348,9 +351,10 @@ test("a blocked scroll start retries the track on the next tap", async ({
   await page.locator("#invitation-title").click();
   await expect(page.locator(".audio-toggle")).toHaveClass(/is-playing/);
   await page.getByRole("button", { name: "ગુજરાતી", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "સાયબો રોકો" }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "લવર રોકો" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 });
 
 test("keyboard, upward swipe and envelope paper each open the invitation", async ({
@@ -363,14 +367,20 @@ test("keyboard, upward swipe and envelope paper each open the invitation", async
     if (trigger === "swipe") {
       await page
         .locator(".opening")
-        .dispatchEvent("touchstart", { touches: [{ identifier: 1, clientY: 300 }] });
+        .dispatchEvent("touchstart", {
+          touches: [{ identifier: 1, clientY: 300 }],
+        });
       await page
         .locator(".opening")
-        .dispatchEvent("touchmove", { touches: [{ identifier: 1, clientY: 280 }] });
+        .dispatchEvent("touchmove", {
+          touches: [{ identifier: 1, clientY: 280 }],
+        });
       await expect(page.locator(".stage-sealed")).toHaveCount(1);
       await page
         .locator(".opening")
-        .dispatchEvent("touchmove", { touches: [{ identifier: 1, clientY: 270 }] });
+        .dispatchEvent("touchmove", {
+          touches: [{ identifier: 1, clientY: 270 }],
+        });
     } else if (trigger === "paper") {
       await page.locator(".envelope").click({ position: { x: 24, y: 240 } });
     } else {
@@ -382,3 +392,119 @@ test("keyboard, upward swipe and envelope paper each open the invitation", async
       .click();
   }
 });
+
+for (const width of [375, 412, 1280]) {
+  test(`reveal cue and uninterrupted bilingual playback at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width < 500 ? 812 : 900 });
+    await page.addInitScript(() => {
+      const timeline = {
+        finished: 0,
+        shown: 0,
+        elapsed: 0,
+        plays: 0,
+        pauses: 0,
+        sources: [] as string[],
+      };
+      Object.assign(window, { timeline });
+      window.Audio = class extends Audio {
+        constructor() {
+          super();
+          this.addEventListener("play", () => timeline.plays++);
+          this.addEventListener("timeupdate", () => {
+            timeline.elapsed = this.currentTime;
+          });
+          this.addEventListener("pause", () => timeline.pauses++);
+          this.addEventListener("loadstart", () =>
+            timeline.sources.push(this.src),
+          );
+        }
+      };
+      const changes = new MutationObserver(() => {
+        if (
+          !timeline.finished &&
+          document.querySelector(".hero") &&
+          !document.querySelector(".opening")
+        )
+          timeline.finished = performance.now();
+        if (document.querySelector("button[data-explore]")) {
+          timeline.shown = performance.now();
+          changes.disconnect();
+        }
+      });
+      changes.observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/?guest=Patel+Family");
+    const cue = page.locator("button[data-explore]");
+    const choose = (code: string) =>
+      page.locator('.language-switch [lang="' + code + '"]').click();
+    await expect(page.locator(".wax-seal")).toBeFocused();
+    await expect(cue).toHaveCount(0);
+    if (width === 412) {
+      await choose("gu");
+      await page.mouse.wheel(0, 80);
+    } else await page.locator(".wax-seal").click();
+    await expect(page.locator(".stage-parting")).toBeVisible({
+      timeout: 12000,
+    });
+    await expect(cue).toHaveCount(0);
+    await expect(cue).toHaveCSS("opacity", "1", { timeout: 8000 });
+    await expect(page.locator(".opening")).toHaveCount(0);
+    await expect(page.locator(".guest-welcome strong")).toHaveText(
+      "Patel Family",
+    );
+    for (const code of ["gu", "en", "gu", "en"]) {
+      await choose(code);
+      await expect(cue).toHaveText(
+        code === "gu" ? "આગળ જોવા સ્ક્રોલ કરો" : "Swipe up to explore",
+      );
+      await expect(page.locator(".audio-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      const gap = await cue.evaluate(
+        (el) =>
+          document.querySelector(".audio-toggle")!.getBoundingClientRect()
+            .left - el.getBoundingClientRect().right,
+      );
+      expect(gap).toBeGreaterThan(8);
+    }
+    const result = await page.evaluate(
+      () =>
+        (
+          window as typeof window & {
+            timeline: {
+              finished: number;
+              shown: number;
+              elapsed: number;
+              plays: number;
+              pauses: number;
+              sources: string[];
+            };
+          }
+        ).timeline,
+    );
+    expect(result.shown - result.finished).toBeGreaterThanOrEqual(550);
+    expect(result.elapsed).toBeGreaterThan(2);
+    expect(result.plays).toBe(1);
+    expect(result.pauses).toBe(0);
+    expect(result.sources).toEqual([
+      new URL("/audio/Lover.mp3", page.url()).href,
+    ]);
+    if (width === 375) await cue.click();
+    else await page.mouse.wheel(0, 250);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(35);
+    await expect(cue).toHaveCount(0);
+    await page.locator(".audio-toggle").click();
+    await choose("gu");
+    await expect(page.locator(".audio-toggle")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await page.reload();
+    await page.locator(".skip-opening").click();
+    await page.waitForTimeout(950);
+    await expect(cue).toHaveCount(0);
+  });
+}
