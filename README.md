@@ -33,6 +33,7 @@ The Sites deployment is private by default. Its source identity is in `.openai/h
 - Colors, responsive layouts, paper folds, foil, and 3D gates: `src/app/globals.css`. Tailwind 4 theme tokens are configured with `@theme inline`; PostCSS is configured in `postcss.config.mjs`.
 - Temple, floral, lotus, crest, pillar, and event illustrations: `src/components/Art.tsx`.
 - Music: both languages use the recording of “Lover” at `public/audio/Lover.mp3`. The opening gesture starts one looping player with a two-second fade. Changing languages only updates the control labels.
+- The complete invitation is at `/`. Share `/short/` for the envelope-only reveal, Ganesh blessings and a compact schedule with map links. Both versions show the swipe cue after each page reload.
 - Personalized invitations: append `?guest=Patel+Family` to the invitation URL. The aliases `to` and `name` also work with Unicode names.
 - Social preview: `public/og-image.png` and its editable SVG source. No real portraits have been fabricated.
 

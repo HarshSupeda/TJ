@@ -30,6 +30,10 @@ const gujarati = {
   "The Couple": "વધૂ-વર",
   Celebrations: "પ્રસંગો",
   "The Venue": "સ્થળ",
+  "|| Shree Ganeshaya Namah ||": "|| શ્રી ગણેશાય નમઃ ||",
+  "|| Jay Shree Ganesh ||": "|| જય શ્રી ગણેશ ||",
+  "|| Shree Swaminarayanaya Namah ||": "|| શ્રી સ્વામિનારાયણાય નમઃ ||",
+  "|| Jay Swaminarayan ||": "|| જય સ્વામિનારાયણ ||",
   "26 January 2027": "૨૬ જાન્યુઆરી ૨૦૨૭",
   "THE WEDDING CELEBRATION OF": "મંગળ પરિણય",
   "Together with their families, request the pleasure of your company to celebrate their wedding on":

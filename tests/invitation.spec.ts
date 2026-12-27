@@ -365,22 +365,16 @@ test("keyboard, upward swipe and envelope paper each open the invitation", async
   for (const trigger of ["Space", "ArrowDown", "Enter", "swipe", "paper"]) {
     await expect(page.locator(".wax-seal")).toBeFocused();
     if (trigger === "swipe") {
-      await page
-        .locator(".opening")
-        .dispatchEvent("touchstart", {
-          touches: [{ identifier: 1, clientY: 300 }],
-        });
-      await page
-        .locator(".opening")
-        .dispatchEvent("touchmove", {
-          touches: [{ identifier: 1, clientY: 280 }],
-        });
+      await page.locator(".opening").dispatchEvent("touchstart", {
+        touches: [{ identifier: 1, clientY: 300 }],
+      });
+      await page.locator(".opening").dispatchEvent("touchmove", {
+        touches: [{ identifier: 1, clientY: 280 }],
+      });
       await expect(page.locator(".stage-sealed")).toHaveCount(1);
-      await page
-        .locator(".opening")
-        .dispatchEvent("touchmove", {
-          touches: [{ identifier: 1, clientY: 270 }],
-        });
+      await page.locator(".opening").dispatchEvent("touchmove", {
+        touches: [{ identifier: 1, clientY: 270 }],
+      });
     } else if (trigger === "paper") {
       await page.locator(".envelope").click({ position: { x: 24, y: 240 } });
     } else {
@@ -393,118 +387,265 @@ test("keyboard, upward swipe and envelope paper each open the invitation", async
   }
 });
 
-for (const width of [375, 412, 1280]) {
-  test(`reveal cue and uninterrupted bilingual playback at ${width}px`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: width < 500 ? 812 : 900 });
-    await page.addInitScript(() => {
-      const timeline = {
-        finished: 0,
-        shown: 0,
-        elapsed: 0,
-        plays: 0,
-        pauses: 0,
-        sources: [] as string[],
-      };
-      Object.assign(window, { timeline });
-      window.Audio = class extends Audio {
-        constructor() {
-          super();
-          this.addEventListener("play", () => timeline.plays++);
-          this.addEventListener("timeupdate", () => {
-            timeline.elapsed = this.currentTime;
-          });
-          this.addEventListener("pause", () => timeline.pauses++);
-          this.addEventListener("loadstart", () =>
-            timeline.sources.push(this.src),
+for (const path of ["/", "/short/"]) {
+  const short = path === "/short/";
+  test(
+    "bilingual sections, links and guest greetings on " + path,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const width of [375, 1280]) {
+        await page.setViewportSize({ width, height: 850 });
+        for (const query of [
+          "",
+          width === 375 ? "?to=Patel+Family" : "?name=Patel+Family",
+        ]) {
+          await page.goto(path + query);
+          await expect(page.locator(".wax-seal")).toBeFocused();
+          await expect(page.locator(".guest-nameplate")).toHaveCount(
+            query ? 1 : 0,
           );
+          await page.locator(".skip-opening").click();
+          await expect(page.locator(".opening")).toHaveCount(0);
+          for (const code of ["en", "gu"]) {
+            await page
+              .locator('.language-switch [lang="' + code + '"]')
+              .click();
+            const gu = code === "gu";
+            await expect(page.locator("html")).toHaveAttribute("lang", code);
+            await expect(page.locator(".guest-welcome")).toHaveCount(
+              query ? 1 : 0,
+            );
+            if (query)
+              await expect(page.locator(".guest-welcome strong")).toHaveText(
+                "Patel Family",
+              );
+            await expect(page.locator(".invocation")).toContainText(
+              short
+                ? gu
+                  ? "ગણેશાય"
+                  : "Ganeshaya"
+                : gu
+                  ? "સ્વામિનારાયણાય"
+                  : "Swaminarayanaya",
+            );
+            await expect(page.locator(".footer-blessing")).toContainText(
+              short
+                ? gu
+                  ? "ગણેશ"
+                  : "Ganesh"
+                : gu
+                  ? "સ્વામિનારાયણ"
+                  : "Swaminarayan",
+            );
+            await expect(page.locator("nav a")).toHaveCount(short ? 3 : 4);
+            await expect(page.locator("nav")).toBeVisible({
+              visible: width >= 768,
+            });
+            await expect(
+              page.locator("#venue, .scroll-cue, nav a[href='#venue']"),
+            ).toHaveCount(short ? 0 : 3);
+            await expect(page.locator(".portrait-caption")).toHaveCount(
+              short ? 0 : 2,
+            );
+            await expect(
+              page.locator(".portrait .parent-attribution"),
+            ).toHaveCount(2);
+            await expect(page.locator(".event-map")).toHaveCount(4);
+            await expect(page.locator(".event-card h3")).toHaveText(
+              gu
+                ? ["પવિત્ર વિધિઓ", "હલ્દી વિધિ", "સંગીત સંધ્યા", "શુભ વિવાહ"]
+                : [
+                    "Sacred Rituals",
+                    "Haldi Ceremony",
+                    "Sangeet Ceremony",
+                    "Shubh Vivah",
+                  ],
+            );
+            await expect(page.locator(".event-caption")).toHaveCount(
+              short ? 1 : 4,
+            );
+            await expect(page.locator(".event-mandva li")).toHaveCount(
+              short ? 0 : 4,
+            );
+            await expect(page.locator(".event-mandva .event-time")).toHaveText(
+              gu ? "સવારે ૯:૦૦" : "9:00 AM",
+            );
+            await expect(page.locator(".event-vivah")).toContainText(
+              gu ? "હસ્તમેળાપ" : "Wedding (Hast Melap)",
+            );
+            await expect(page.locator(".event-vivah")).toContainText(
+              gu ? "સવારે ૧૧:૦૦" : "11:00 AM",
+            );
+            await expect(page.locator(".event-vivah li")).toHaveCount(
+              short ? 0 : 2,
+            );
+            const jaan = gu ? "જાન પ્રસ્થાન" : "Wedding Jaan Start";
+            await expect(page.locator(".hero-time")).toContainText(jaan);
+            if (short)
+              await expect(page.locator(".event-vivah")).not.toContainText(
+                jaan,
+              );
+            await expect(
+              page.locator("main > section:last-child"),
+            ).toHaveAttribute("id", short ? "celebrations" : "venue");
+            await expect(page.locator(".venue-card")).toHaveCount(
+              short ? 0 : 2,
+            );
+            expect(
+              await page
+                .locator(".event-map")
+                .evaluateAll((links) =>
+                  links.map((a) => a.getAttribute("href")),
+                ),
+            ).toEqual([aneri, aneri, aneri, mandir]);
+            expect(
+              await page
+                .locator('a[href^="#"]')
+                .evaluateAll((links) =>
+                  links.every((a) =>
+                    document.getElementById(a.getAttribute("href")!.slice(1)),
+                  ),
+                ),
+            ).toBe(true);
+            await page.evaluate(() => document.fonts.ready);
+            expect(
+              await page.evaluate(
+                () => document.documentElement.scrollWidth <= innerWidth,
+              ),
+            ).toBe(true);
+          }
         }
-      };
-      const changes = new MutationObserver(() => {
-        if (
-          !timeline.finished &&
-          document.querySelector(".hero") &&
-          !document.querySelector(".opening")
-        )
-          timeline.finished = performance.now();
-        if (document.querySelector("button[data-explore]")) {
-          timeline.shown = performance.now();
-          changes.disconnect();
-        }
+      }
+    },
+  );
+  for (const width of [375, 412, 1280]) {
+    test(`reveal cue and uninterrupted bilingual playback on ${path} at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: width < 500 ? 812 : 900 });
+      await page.addInitScript(() => {
+        const timeline = {
+          finished: 0,
+          shown: 0,
+          elapsed: 0,
+          plays: 0,
+          pauses: 0,
+          sources: [] as string[],
+        };
+        Object.assign(window, { timeline });
+        window.Audio = class extends Audio {
+          constructor() {
+            super();
+            this.addEventListener("play", () => timeline.plays++);
+            this.addEventListener("timeupdate", () => {
+              timeline.elapsed = this.currentTime;
+            });
+            this.addEventListener("pause", () => timeline.pauses++);
+            this.addEventListener("loadstart", () =>
+              timeline.sources.push(this.src),
+            );
+          }
+        };
+        const changes = new MutationObserver(() => {
+          if (
+            !timeline.finished &&
+            document.querySelector(".hero") &&
+            !document.querySelector(".opening")
+          )
+            timeline.finished = performance.now();
+          if (document.querySelector("button[data-explore]")) {
+            timeline.shown = performance.now();
+            changes.disconnect();
+          }
+        });
+        changes.observe(document, { childList: true, subtree: true });
       });
-      changes.observe(document, { childList: true, subtree: true });
-    });
-    await page.goto("/?guest=Patel+Family");
-    const cue = page.locator("button[data-explore]");
-    const choose = (code: string) =>
-      page.locator('.language-switch [lang="' + code + '"]').click();
-    await expect(page.locator(".wax-seal")).toBeFocused();
-    await expect(cue).toHaveCount(0);
-    if (width === 412) {
-      await choose("gu");
-      await page.mouse.wheel(0, 80);
-    } else await page.locator(".wax-seal").click();
-    await expect(page.locator(".stage-parting")).toBeVisible({
-      timeout: 12000,
-    });
-    await expect(cue).toHaveCount(0);
-    await expect(cue).toHaveCSS("opacity", "1", { timeout: 8000 });
-    await expect(page.locator(".opening")).toHaveCount(0);
-    await expect(page.locator(".guest-welcome strong")).toHaveText(
-      "Patel Family",
-    );
-    for (const code of ["gu", "en", "gu", "en"]) {
-      await choose(code);
-      await expect(cue).toHaveText(
-        code === "gu" ? "આગળ જોવા સ્ક્રોલ કરો" : "Swipe up to explore",
+      await page.goto(path + "?guest=Patel+Family");
+      await expect(page.locator(".gate-scene, .ribbon-display")).toHaveCount(
+        short ? 0 : 2,
       );
+      const cue = page.locator("button[data-explore]");
+      const choose = (code: string) =>
+        page.locator('.language-switch [lang="' + code + '"]').click();
+      await expect(page.locator(".wax-seal")).toBeFocused();
+      await expect(cue).toHaveCount(0);
+      if (width === 412) {
+        await choose("gu");
+        await page.mouse.wheel(0, 80);
+      } else await page.locator(".wax-seal").click();
+      await expect(
+        page.locator(short ? ".stage-flap" : ".stage-parting"),
+      ).toBeVisible({
+        timeout: 12000,
+      });
+      if (short) {
+        await expect(page.locator(".stage-transition")).toBeVisible();
+        await expect(page.locator(".gate-scene, .ribbon-display")).toHaveCount(
+          0,
+        );
+      }
+      await expect(cue).toHaveCount(0);
+      await expect(cue).toHaveCSS("opacity", "1", { timeout: 8000 });
+      await expect(page.locator(".opening")).toHaveCount(0);
+      await expect(page.locator(".guest-welcome strong")).toHaveText(
+        "Patel Family",
+      );
+      for (const code of ["gu", "en", "gu", "en"]) {
+        await choose(code);
+        await expect(cue).toHaveText(
+          code === "gu" ? "આગળ જોવા સ્ક્રોલ કરો" : "Swipe up to explore",
+        );
+        await expect(page.locator(".audio-toggle")).toHaveAttribute(
+          "aria-pressed",
+          "true",
+        );
+        const gap = await cue.evaluate(
+          (el) =>
+            document.querySelector(".audio-toggle")!.getBoundingClientRect()
+              .left - el.getBoundingClientRect().right,
+        );
+        expect(gap).toBeGreaterThan(8);
+      }
+      const result = await page.evaluate(
+        () =>
+          (
+            window as typeof window & {
+              timeline: {
+                finished: number;
+                shown: number;
+                elapsed: number;
+                plays: number;
+                pauses: number;
+                sources: string[];
+              };
+            }
+          ).timeline,
+      );
+      expect(result.shown - result.finished).toBeGreaterThanOrEqual(550);
+      expect(result.elapsed).toBeGreaterThan(2);
+      expect(result.plays).toBe(1);
+      expect(result.pauses).toBe(0);
+      expect(result.sources).toEqual([
+        new URL("/audio/Lover.mp3", page.url()).href,
+      ]);
+      if (width === 375) await cue.click();
+      else await page.mouse.wheel(0, 250);
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(35);
+      await expect(cue).toHaveCount(0);
+      await page.locator(".audio-toggle").click();
+      await choose("gu");
       await expect(page.locator(".audio-toggle")).toHaveAttribute(
         "aria-pressed",
-        "true",
+        "false",
       );
-      const gap = await cue.evaluate(
-        (el) =>
-          document.querySelector(".audio-toggle")!.getBoundingClientRect()
-            .left - el.getBoundingClientRect().right,
-      );
-      expect(gap).toBeGreaterThan(8);
-    }
-    const result = await page.evaluate(
-      () =>
-        (
-          window as typeof window & {
-            timeline: {
-              finished: number;
-              shown: number;
-              elapsed: number;
-              plays: number;
-              pauses: number;
-              sources: string[];
-            };
-          }
-        ).timeline,
-    );
-    expect(result.shown - result.finished).toBeGreaterThanOrEqual(550);
-    expect(result.elapsed).toBeGreaterThan(2);
-    expect(result.plays).toBe(1);
-    expect(result.pauses).toBe(0);
-    expect(result.sources).toEqual([
-      new URL("/audio/Lover.mp3", page.url()).href,
-    ]);
-    if (width === 375) await cue.click();
-    else await page.mouse.wheel(0, 250);
-    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(35);
-    await expect(cue).toHaveCount(0);
-    await page.locator(".audio-toggle").click();
-    await choose("gu");
-    await expect(page.locator(".audio-toggle")).toHaveAttribute(
-      "aria-pressed",
-      "false",
-    );
-    await page.reload();
-    await page.locator(".skip-opening").click();
-    await page.waitForTimeout(950);
-    await expect(cue).toHaveCount(0);
-  });
+      await page.reload();
+      await expect(cue).toHaveCount(0);
+      await page.locator(".wax-seal").click();
+      await expect(page.locator(".opening")).toHaveCount(0, {
+        timeout: short ? 6000 : 14000,
+      });
+      await expect(cue).toBeVisible();
+      await expect(cue).toHaveText("આગળ જોવા સ્ક્રોલ કરો");
+    });
+  }
 }

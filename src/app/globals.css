@@ -2552,3 +2552,66 @@ html[lang="gu"] :is(.eyebrow,.gujarati-date,.parent-attribution,.ceremony-timeli
 .guest-nameplate em {display:block; margin-top:3px; font:italic clamp(15px,2vw,22px)/1.35 var(--serif);}
 .guest-welcome {max-width:40ch; margin:15px auto; font:italic clamp(16px,2vw,21px)/1.55 var(--serif);overflow-wrap:anywhere;}
 .guest-welcome strong {font-weight:600;}
+
+/* The short invitation fades the paper backing directly into the hero. */
+[data-variant="short"] .opening.stage-transition {
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+}
+
+[data-variant="short"] .hero {
+  /* Keep the temple's 30px parallax travel inside its frame. */
+  padding-bottom: 32px;
+}
+
+[data-variant="short"] .hero-temple {
+  margin-bottom: 0;
+}
+
+[data-variant="short"] .celebrations-section {
+  padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+[data-variant="short"] .event-card {
+  padding-block: clamp(26px, 3vw, 34px);
+}
+
+[data-variant="short"] .event-illustration {
+  margin-bottom: 0;
+}
+
+[data-variant="short"] .event-time {
+  text-wrap: balance;
+  margin-block: 18px 6px;
+}
+
+[data-variant="short"] .event-vivah .event-time {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1em;
+}
+
+[data-variant="short"] .event-time time {
+  white-space: nowrap;
+}
+
+[data-variant="short"] .ornament-divider {
+  margin-block: 12px;
+}
+
+[data-variant="short"] .event-details {
+  margin-block: auto;
+  padding-bottom: 16px;
+}
+
+[data-variant="short"] .event-caption {
+  max-width: 100%;
+  margin: 0 auto 16px;
+  text-wrap: balance;
+}
+
+[data-variant="short"] .event-location {
+  margin-top: 0;
+  padding-block: 16px 0;
+}

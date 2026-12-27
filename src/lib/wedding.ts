@@ -1,3 +1,5 @@
+export type InvitationVariant = "full" | "short";
+
 export const wedding = {
   date: "2027-01-26T11:00:00+05:30",
   maps: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJsQQoIelbXjkRDl2RguyqruA",

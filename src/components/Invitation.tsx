@@ -30,7 +30,13 @@ import {
   FloralDefinitions,
   VenuePavilion,
 } from "./Art";
-import { countdown, events, venues, wedding } from "@/lib/wedding";
+import {
+  countdown,
+  events,
+  venues,
+  wedding,
+  type InvitationVariant,
+} from "@/lib/wedding";
 import Opening from "./Opening";
 import ExplorePrompt from "./ExplorePrompt";
 import { AudioControls, useWeddingAudio } from "./WeddingAudio";
@@ -153,7 +159,7 @@ function Portrait({
   role: Phrase;
   src: string | null;
   initial: string;
-  caption: Phrase;
+  caption?: Phrase;
   parents: Phrase;
   disabled: boolean;
 }) {
@@ -189,12 +195,17 @@ function Portrait({
       <p className="eyebrow portrait-role">{t(role)}</p>
       <h3 className="script">{t(name)}</h3>
       <p className="parent-attribution">{t(parents)}</p>
-      <p className="portrait-caption">{t(caption)}</p>
+      {caption && <p className="portrait-caption">{t(caption)}</p>}
     </Reveal>
   );
 }
 
-export default function Invitation() {
+export default function Invitation({
+  variant = "full",
+}: {
+  variant?: InvitationVariant;
+}) {
+  const short = variant === "short";
   const audio = useWeddingAudio();
   const { t, language } = useLanguage();
   const reduced = useReducedMotion();
@@ -241,7 +252,7 @@ export default function Invitation() {
       };
     }
     document.body.style.overflow = "";
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
     document.getElementById("invitation-title")?.focus({ preventScroll: true });
   }, [opened]);
   useEffect(() => {
@@ -269,7 +280,10 @@ export default function Invitation() {
   }, []);
   const motionOff = !!reduced;
   return (
-    <div className={motionOff ? "motion-paused" : ""}>
+    <div
+      className={motionOff ? "motion-paused" : ""}
+      data-variant={variant}
+    >
       <FloralDefinitions />
       <Ambient paused={motionOff} shower={opened} />
       <div inert={!opened}>
@@ -292,7 +306,7 @@ export default function Invitation() {
                 ["celebrations", "Celebrations"],
                 ["venue", "The Venue"],
               ] as const
-            ).map(([id, label]) => (
+            ).filter(([id]) => !short || id !== "venue").map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
@@ -323,9 +337,11 @@ export default function Invitation() {
             </div>
             <div className="hero-copy">
               <p className="invocation">
-                {language === "gu"
-                  ? "|| શ્રી સ્વામિનારાયણાય નમઃ ||"
-                  : "|| Shree Swaminarayanaya Namah ||"}
+                {t(
+                  short
+                    ? "|| Shree Ganeshaya Namah ||"
+                    : "|| Shree Swaminarayanaya Namah ||",
+                )}
               </p>
               <Lotus className="hero-lotus" />
               <Crest className="hero-crest" />
@@ -383,10 +399,12 @@ export default function Invitation() {
             >
               <Temple />
             </motion.div>
-            <a className="scroll-cue eyebrow" href="#countdown">
-              {t("THE BEGINNING OF FOREVER")}
-              <span />
-            </a>
+            {!short && (
+              <a className="scroll-cue eyebrow" href="#countdown">
+                {t("THE BEGINNING OF FOREVER")}
+                <span />
+              </a>
+            )}
           </section>
           <section className="countdown-section" id="countdown">
             <Reveal className="countdown-frame">
@@ -419,7 +437,9 @@ export default function Invitation() {
                 initial="J"
                 parents={wedding.parents.bride}
                 src={wedding.portraits.bride}
-                caption="A beautiful beginning, a lifetime of togetherness."
+                caption={
+                  short ? undefined : "A beautiful beginning, a lifetime of togetherness."
+                }
                 disabled={motionOff}
               />
               <div className="couple-ampersand script">
@@ -432,7 +452,9 @@ export default function Invitation() {
                 initial="T"
                 parents={wedding.parents.groom}
                 src={wedding.portraits.groom}
-                caption="A new chapter, with love at its heart."
+                caption={
+                  short ? undefined : "A new chapter, with love at its heart."
+                }
                 disabled={motionOff}
               />
             </div>
@@ -459,7 +481,16 @@ export default function Invitation() {
                       <div className="event-header-arch" />
                       <EventArt kind={event.id} />
                     </div>
-                    <p className="eyebrow event-time">{t(event.time)}</p>
+                    <p className="eyebrow event-time">
+                      {short && event.id === "vivah" ? (
+                        <>
+                          <span>{t("Wedding (Hast Melap)")}</span>{" "}
+                          <time>{t(event.time)}</time>
+                        </>
+                      ) : (
+                        t(event.time)
+                      )}
+                    </p>
                     <h3>{t(event.name)}</h3>
                     <div className="ornament-divider" aria-hidden="true">
                       ✧
@@ -474,8 +505,10 @@ export default function Invitation() {
                         </span>
                       </p>
                     </div>
-                    <p className="event-caption">{t(event.caption)}</p>
-                    {event.schedule.length > 0 && (
+                    {(!short || event.id === "vivah") && (
+                      <p className="event-caption">{t(event.caption)}</p>
+                    )}
+                    {!short && event.schedule.length > 0 && (
                       <ol
                         className="ceremony-timeline"
                         aria-label={t(event.name)}
@@ -505,60 +538,62 @@ export default function Invitation() {
               ))}
             </div>
           </section>
-          <section className="venue-section section-pad" id="venue">
-            <Reveal className="section-heading">
-              <p className="eyebrow">{t("WHERE OUR FOREVER BEGINS")}</p>
-              <h2 className="script section-title">{t("The Sacred Venues")}</h2>
-              <p>
-                {t("Two beautiful settings. One unforgettable celebration.")}
-              </p>
-            </Reveal>
-            <div className="venues-grid">
-              {venues.map((venue) => (
-                <Reveal key={venue.id}>
-                  <Tilt disabled={motionOff} className="venue-card">
-                    <CornerFiligree />
-                    <div className="venue-art">
-                      <div className="venue-arch" />
-                      {venue.id === "mandir" ? <Temple /> : <VenuePavilion />}
-                      <span className="eyebrow">{t("NADIAD · GUJARAT")}</span>
-                    </div>
-                    <div className="venue-copy">
-                      <Lotus className="section-lotus" />
-                      <p className="eyebrow">
-                        {venue.id === "mandir"
-                          ? t("IN THE PRESENCE OF DIVINE BLESSINGS")
-                          : t("SURROUNDED BY LOVE & TOGETHERNESS")}
-                      </p>
-                      <h3>{t(venue.name)}</h3>
-                      <p className="venue-address">{t(venue.address)}</p>
-                      <div className="venue-date">
-                        <span>{t(venue.tag)}</span>
-                        <strong>{t(venue.date)}</strong>
+          {!short && (
+            <section className="venue-section section-pad" id="venue">
+              <Reveal className="section-heading">
+                <p className="eyebrow">{t("WHERE OUR FOREVER BEGINS")}</p>
+                <h2 className="script section-title">{t("The Sacred Venues")}</h2>
+                <p>
+                  {t("Two beautiful settings. One unforgettable celebration.")}
+                </p>
+              </Reveal>
+              <div className="venues-grid">
+                {venues.map((venue) => (
+                  <Reveal key={venue.id}>
+                    <Tilt disabled={motionOff} className="venue-card">
+                      <CornerFiligree />
+                      <div className="venue-art">
+                        <div className="venue-arch" />
+                        {venue.id === "mandir" ? <Temple /> : <VenuePavilion />}
+                        <span className="eyebrow">{t("NADIAD · GUJARAT")}</span>
                       </div>
-                      <div className="venue-actions">
-                        <a
-                          className="button button-gold"
-                          href={venue.maps}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={
-                            t("Get Directions") + " · " + t(venue.name)
-                          }
-                        >
-                          {t("Get Directions")}{" "}
-                          <span className="button-context">
-                            {t("Google Maps")}
-                          </span>
-                        </a>
+                      <div className="venue-copy">
+                        <Lotus className="section-lotus" />
+                        <p className="eyebrow">
+                          {venue.id === "mandir"
+                            ? t("IN THE PRESENCE OF DIVINE BLESSINGS")
+                            : t("SURROUNDED BY LOVE & TOGETHERNESS")}
+                        </p>
+                        <h3>{t(venue.name)}</h3>
+                        <p className="venue-address">{t(venue.address)}</p>
+                        <div className="venue-date">
+                          <span>{t(venue.tag)}</span>
+                          <strong>{t(venue.date)}</strong>
+                        </div>
+                        <div className="venue-actions">
+                          <a
+                            className="button button-gold"
+                            href={venue.maps}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={
+                              t("Get Directions") + " · " + t(venue.name)
+                            }
+                          >
+                            {t("Get Directions")}{" "}
+                            <span className="button-context">
+                              {t("Google Maps")}
+                            </span>
+                          </a>
+                        </div>
+                        <p className="venue-note">{t(venue.note)}</p>
                       </div>
-                      <p className="venue-note">{t(venue.note)}</p>
-                    </div>
-                  </Tilt>
-                </Reveal>
-              ))}
-            </div>
-          </section>
+                    </Tilt>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
         <footer>
           <Floral className="footer-floral" />
@@ -578,9 +613,7 @@ export default function Invitation() {
             {t("Open the invitation again")}
           </button>
           <span className="footer-blessing">
-            {language === "gu"
-              ? "|| જય સ્વામિનારાયણ ||"
-              : "|| Jay Swaminarayan ||"}
+            {t(short ? "|| Jay Shree Ganesh ||" : "|| Jay Swaminarayan ||")}
           </span>
         </footer>
         <AudioControls audio={audio} />
@@ -588,6 +621,7 @@ export default function Invitation() {
       </div>
       {!opened && (
         <Opening
+          variant={variant}
           reduced={!!reduced}
           onStart={audio.start}
           onDone={finishOpening}

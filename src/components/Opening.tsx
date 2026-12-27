@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Crest, Floral, Pillar } from "./Art";
 
 import { useLanguage } from "@/lib/language";
+import type { InvitationVariant } from "@/lib/wedding";
 import LanguageSwitch from "./LanguageSwitch";
 import SilkRibbon from "./SilkRibbon";
 
@@ -30,14 +31,17 @@ const choreography: Record<
 };
 
 export default function Opening({
+  variant = "full",
   onDone,
   onStart,
   reduced,
 }: {
+  variant?: InvitationVariant;
   onDone: () => void;
   onStart: (fromScroll?: boolean) => void;
   reduced: boolean;
 }) {
+  const short = variant === "short";
   const [stage, setStage] = useState<Stage>("sealed");
   const { t } = useLanguage();
   const touchY = useRef<number | null>(null);
@@ -49,16 +53,19 @@ export default function Opening({
   useEffect(() => {
     if (stage === "sealed") return;
     const cue = choreography[stage];
+    const next = short && stage === "transition" ? undefined : cue.next;
     const timer = window.setTimeout(
-      () => (cue.next ? setStage(cue.next) : onDone()),
+      () => (next ? setStage(next) : onDone()),
       reduced ? 35 : cue.duration,
     );
     return () => window.clearTimeout(timer);
-  }, [stage, reduced, onDone]);
+  }, [stage, short, reduced, onDone]);
   function begin(fromScroll = false) {
     if (started.current) return;
     started.current = true; // Synchronous guard: a double-tap cannot restart either timeline.
     onStart(fromScroll); // audio.play() is called synchronously inside this trusted click gesture.
+    // Refresh can restore a previous scroll offset underneath the paper.
+    if (window.scrollY) window.scrollTo({ top: 0, behavior: "instant" });
     setStage("seal");
   }
   const paperVisible = ["sealed", "seal", "flap", "transition"].includes(stage);
@@ -114,23 +121,25 @@ export default function Opening({
       }}
     >
       <LanguageSwitch />
-      <div className="gate-scene">
-        {["left", "right"].map((side) => (
-          <div className={`gate gate-${side}`} key={side}>
-            <div className="gate-carving" />
-            <Pillar className="gate-pillar" />
-            <Floral variant="spray" className="gate-flowers" />
+      {!short && (
+        <div className="gate-scene">
+          {["left", "right"].map((side) => (
+            <div className={`gate gate-${side}`} key={side}>
+              <div className="gate-carving" />
+              <Pillar className="gate-pillar" />
+              <Floral variant="spray" className="gate-flowers" />
+            </div>
+          ))}
+          <div className="gate-heading">
+            <span className="eyebrow">{t("WITH LOVE & BLESSINGS")}</span>
+            <p className="script">{t("Jemini & Tejendra")}</p>
           </div>
-        ))}
-        <div className="gate-heading">
-          <span className="eyebrow">{t("WITH LOVE & BLESSINGS")}</span>
-          <p className="script">{t("Jemini & Tejendra")}</p>
+          <div className="ribbon-display" aria-hidden="true">
+            <SilkRibbon phase={stage} />
+            <span className="eyebrow">{t("A BEAUTIFUL BEGINNING")}</span>
+          </div>
         </div>
-        <div className="ribbon-display" aria-hidden="true">
-          <SilkRibbon phase={stage} />
-          <span className="eyebrow">{t("A BEAUTIFUL BEGINNING")}</span>
-        </div>
-      </div>
+      )}
       {paperVisible && (
         <div className="envelope" onClick={() => begin()}>
           <div className="envelope-pattern">

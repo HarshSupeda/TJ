@@ -5,16 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/language";
 import styles from "./ExplorePrompt.module.css";
 
-const storageKey = "wedding:explored";
+// Replaying the invitation keeps dismissal, but a page refresh starts fresh.
 let dismissedInPage = false;
-
-function alreadyExplored() {
-  try {
-    return dismissedInPage || sessionStorage.getItem(storageKey) === "1";
-  } catch {
-    return dismissedInPage;
-  }
-}
 
 // Mounted only once the opening overlay has left the DOM.
 export default function ExplorePrompt() {
@@ -27,16 +19,11 @@ export default function ExplorePrompt() {
   const dismiss = useCallback(() => {
     dismissedInPage = true;
     setPhase("dismissed");
-    try {
-      sessionStorage.setItem(storageKey, "1");
-    } catch {
-      // The in-page flag still covers invitation replays with storage disabled.
-    }
   }, []);
 
   const dismissed = phase === "dismissed";
   useEffect(() => {
-    if (dismissed || alreadyExplored()) return;
+    if (dismissed || dismissedInPage) return;
     const onScroll = () => {
       if (window.scrollY <= 35) return;
       dismiss();
