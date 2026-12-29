@@ -389,7 +389,7 @@ export default function Invitation({
                 {t("BAPS Swaminarayan Mandir, Nadiad")}
               </a>
               <p className="hero-time">
-                <span>{t("Wedding Jaan Start · 9:00 AM IST")}</span>
+                <span>{t("Jaan Aagman · 9:00 AM IST")}</span>
                 <strong>{t("Wedding (Hast Melap) · 11:00 AM IST")}</strong>
               </p>
             </div>

@@ -22,7 +22,7 @@ export const venues = [
     name: "BAPS Swaminarayan Mandir, Nadiad",
     address: "Yogi Farm, Piplag Road, Nadiad, Gujarat 387001",
     tag: "Shubh Vivah (Wedding Ceremony)",
-    date: "26th January 2027 · Jaan Start: 9:00 AM · Hast Melap: 11:00 AM",
+    date: "26th January 2027 · Jaan Aagman: 9:00 AM · Hast Melap: 11:00 AM",
     maps: wedding.maps,
     note: "Please arrive a little early. Kindly dress modestly, remove footwear where indicated, and observe the Mandir’s guidance on photography.",
   },
@@ -80,7 +80,7 @@ export const events = [
     gujaratiDate: wedding.gujaratiDate,
     time: "11:00 AM",
     schedule: [
-      { name: "Wedding Jaan Start", time: "9:00 AM" },
+      { name: "Jaan Aagman", time: "9:00 AM" },
       { name: "Wedding (Hast Melap)", time: "11:00 AM" },
     ],
     venue: venues[0].name,

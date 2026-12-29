@@ -479,7 +479,7 @@ for (const path of ["/", "/short/"]) {
             await expect(page.locator(".event-vivah li")).toHaveCount(
               short ? 0 : 2,
             );
-            const jaan = gu ? "જાન પ્રસ્થાન" : "Wedding Jaan Start";
+            const jaan = gu ? "જાન આગમન" : "Jaan Aagman";
             await expect(page.locator(".hero-time")).toContainText(jaan);
             if (short)
               await expect(page.locator(".event-vivah")).not.toContainText(
