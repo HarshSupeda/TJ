@@ -12,8 +12,8 @@ export const wedding = {
   },
   // Existing portraits are preserved; replace these files to update photographs.
   portraits: {
-    groom: "/images/groom.jpeg" as string | null,
-    bride: "/images/bride.jpeg" as string | null,
+    groom: "/images/groom.png" as string | null,
+    bride: "/images/bride.png" as string | null,
   },
 } as const;
 export const venues = [
